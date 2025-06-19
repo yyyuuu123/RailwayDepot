@@ -93,7 +93,8 @@ public class DepotApiService
                         DeliveryTime = wagon.DeliveryTime, // Исправленное имя свойства
                         LineNumber = wagon.LineNumber,
                         Category = wagon.WagonCategory,
-                        LoadCapacity = wagon.LoadСapacity
+                        LoadCapacity = wagon.LoadСapacity,
+                        Model = wagon.Model
                     });
                 }
 

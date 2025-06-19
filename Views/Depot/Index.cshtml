@@ -531,6 +531,61 @@
             animation: bubbleRise 3.5s ease-in infinite 0.5s;
             opacity: 0;
         }
+
+        /* Спокойный эффект налива */
+        .wagon-loading {
+            position: relative;
+            border: 1px solid rgba(46, 125, 50, 0.3); /* Тонкая подсветка */
+        }
+
+            .wagon-loading::after {
+                content: "";
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 70%; /* Фиксированный уровень заполнения */
+                background: linear-gradient(to top, rgba(46, 125, 50, 0.1) 0%, rgba(26, 42, 68, 0.05) 100%);
+                z-index: 1;
+                border-radius: 2px;
+                opacity: 0;
+                transition: opacity 0.5s ease;
+            }
+
+            .wagon-loading:hover::after {
+                opacity: 0.7; /* Проявляется только при наведении */
+            }
+
+            /* Едва заметные статичные пузырьки */
+            .wagon-loading .wagon-icon {
+                position: relative;
+            }
+
+                .wagon-loading .wagon-icon::before,
+                .wagon-loading .wagon-icon::after {
+                    content: "";
+                    position: absolute;
+                    background: rgba(255, 255, 255, 0.3);
+                    border-radius: 50%;
+                    opacity: 0;
+                    transition: opacity 0.3s ease;
+                }
+
+            .wagon-loading:hover .wagon-icon::before {
+                width: 3px;
+                height: 3px;
+                bottom: 25%;
+                left: 30%;
+                opacity: 0.5;
+            }
+
+            .wagon-loading:hover .wagon-icon::after {
+                width: 2px;
+                height: 2px;
+                bottom: 35%;
+                left: 60%;
+                opacity: 0.4;
+            }
     </style>
 </head>
 <body>
@@ -614,7 +669,7 @@
                     <div class="wagons-container">
                         @foreach (var wagon in track.Wagons)
                         {
-                            <div class="wagon @(wagon.Notes == "РХ" ? "defective" : "")">
+                            <div class="wagon @(wagon.Notes == "РХ" ? "defective" : "") ">
                                 <div class="wagon-fuel">@wagon.Product</div>
                                 <img src="~/images/tank.png" alt="Вагон" class="wagon-icon">
                                 <div class="wagon-number">@wagon.Number</div>
@@ -634,8 +689,16 @@
                                         <span class="tooltip-value">@wagon.ProductFullName</span>
                                     </div>
                                     <div class="tooltip-row">
+                                        <span class="tooltip-label">Тип:</span>
+                                        <span class="tooltip-value">@wagon.LoadCapacity</span>
+                                    </div>
+                                    <div class="tooltip-row">
                                         <span class="tooltip-label">Грузоподъемность:</span>
                                         <span class="tooltip-value">@wagon.LoadCapacity</span>
+                                    </div>
+                                    <div class="tooltip-row">
+                                        <span class="tooltip-label">Модель:</span>
+                                        <span class="tooltip-value">@wagon.Model</span>
                                     </div>
                                     <div class="tooltip-row">
                                         <span class="tooltip-label">Статус:</span>

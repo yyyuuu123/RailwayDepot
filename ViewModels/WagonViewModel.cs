@@ -13,5 +13,6 @@
         public string LineNumber { get; set; }
         public string Category { get; set; }
         public int LoadCapacity { get; set; }
+        public string Model { get; set; }
     }
 }
