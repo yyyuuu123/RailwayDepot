@@ -1,5 +1,4 @@
-﻿@* @model List<RailwayDepot.Models.Track> *@
-@model List<RailwayDepot.ViewModels.TrackViewModel>
+﻿@model List<RailwayDepot.ViewModels.TrackViewModel>
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -8,7 +7,6 @@
     <title>Мониторинг налива</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
     <style>
         /* === БАЗОВЫЕ СТИЛИ === */
         body {
@@ -45,7 +43,7 @@
             overflow: visible !important;
         }
 
-        /* === СТИЛИ ДЛЯ ТУПИКОВ 8 И 9 (ОРИГИНАЛЬНЫЕ) === */
+        /* === СТИЛИ ДЛЯ ТУПИКОВ 8 И 9 === */
         .track-8, .track-9 {
             width: 100%;
         }
@@ -64,7 +62,7 @@
             .track-8 .wagon,
             .track-9 .wagon {
                 min-width: 0;
-                width: 87px; /* Фиксированная ширина */
+                width: 87px;
                 height: 85px;
                 padding: 3px;
                 font-size: 10px;
@@ -87,17 +85,17 @@
                 height: 35px;
             }
 
-        /* === СТИЛИ ДЛЯ ТУПИКОВ 4 И 5 (АДАПТИРОВАННАЯ КОМПОНОВКА) === */
+        /* === СТИЛИ ДЛЯ ТУПИКОВ 4 И 5 === */
         .track-4, .track-5 {
             width: auto;
             overflow: visible !important;
-            max-width: calc(12 * 87px + 11 * 2px + 20px); /* Адаптация под 12 вагонов + gap + padding */
+            max-width: calc(12 * 87px + 11 * 2px + 20px);
         }
 
             .track-4 .wagons-container,
             .track-5 .wagons-container {
                 display: grid;
-                grid-template-columns: repeat(12, 1fr); /* Адаптация под 12 вагонов */
+                grid-template-columns: repeat(12, 1fr);
                 gap: 2px;
                 padding: 10px;
                 width: max-content;
@@ -108,7 +106,7 @@
             .track-4 .wagon,
             .track-5 .wagon {
                 min-width: 0;
-                width: 87px; /* Фиксированная ширина */
+                width: 87px;
                 height: 85px;
                 padding: 3px;
                 font-size: 10px;
@@ -131,60 +129,10 @@
                 height: 35px;
             }
 
-            /* Ограничение ширины для тупиков 4 и 5 */
             .track-4 .track-card,
             .track-5 .track-card {
                 width: max-content;
-                max-width: calc(12 * 87px + 11 * 2px + 20px); /* 12 вагонов * 87px + 11 gap * 2px + padding */
-            }
-
-            /* === ОБЩИЕ СТИЛИ ВСПЛЫВАЮЩИХ ПОДСКАЗОК ДЛЯ ВСЕХ ТУПИКОВ === */
-            .track-4 .wagon .wagon-tooltip,
-            .track-5 .wagon .wagon-tooltip,
-            .track-8 .wagon .wagon-tooltip,
-            .track-9 .wagon .wagon-tooltip {
-                position: absolute;
-                bottom: calc(100% + 10px);
-                left: 50%;
-                transform: translateX(-50%);
-                width: 220px;
-                background-color: #fff;
-                border: 1px solid #ccc;
-                border-radius: 6px;
-                padding: 10px;
-                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-                z-index: 1000;
-                opacity: 0;
-                visibility: hidden;
-                transition: all 0.3s ease;
-                pointer-events: none;
-                font-size: 12px;
-            }
-
-            /* Для первых и последних вагонов корректируем позиционирование */
-            .track-4 .wagon:first-child .wagon-tooltip,
-            .track-5 .wagon:first-child .wagon-tooltip,
-            .track-8 .wagon:first-child .wagon-tooltip,
-            .track-9 .wagon:first-child .wagon-tooltip {
-                left: 10px;
-                transform: none;
-            }
-
-            .track-4 .wagon:last-child .wagon-tooltip,
-            .track-5 .wagon:last-child .wagon-tooltip,
-            .track-8 .wagon:last-child .wagon-tooltip,
-            .track-9 .wagon:last-child .wagon-tooltip {
-                left: auto;
-                right: 10px;
-                transform: none;
-            }
-
-            .track-4 .wagon:hover .wagon-tooltip,
-            .track-5 .wagon:hover .wagon-tooltip,
-            .track-8 .wagon:hover .wagon-tooltip,
-            .track-9 .wagon:hover .wagon-tooltip {
-                opacity: 1;
-                visibility: visible;
+                max-width: calc(12 * 87px + 11 * 2px + 20px);
             }
 
         /* === ОБЩИЕ СТИЛИ === */
@@ -234,7 +182,7 @@
             font-family: 'Courier New', monospace;
         }
 
-        /* === СТИЛИ СОДЕРЖИМОГО ВАГОНОВ === */
+        /* === СТИЛИ ВАГОНОВ === */
         .wagon {
             background: linear-gradient(45deg, #1a2a44, #2e7d32, #1a2a44);
             background-size: 200% 200%;
@@ -243,349 +191,231 @@
 
             .wagon:hover {
                 transform: scale(1.05);
-                box-shadow: 0 4px 12px rgba(10, 50, 20, 0.5); /* Тень в тематике нефти */
-                background-position: 100% 100%;
+                box-shadow: 0 4px 12px rgba(10, 50, 20, 0.5);
                 z-index: 100;
             }
 
             .wagon.defective {
                 background: #ff0000;
                 color: #fff;
-                border-color: #ff3333;
             }
-
-                .wagon.defective:hover {
-                    background: linear-gradient(135deg, #ff6666 0%, #ff0000 50%, #cc0000 100%);
-                    box-shadow: 0 4px 12px rgba(255, 0, 0, 0.3);
-                    transform: scale(1.05);
-                }
-
-        @@keyframes oilFlow {
-            0%
-
-        {
-            background-position: 0% 0%;
-        }
-
-        50% {
-            background-position: 100% 100%;
-        }
-
-        100% {
-            background-position: 0% 0%;
-        }
-
-        }
 
         .wagon-fuel {
             font-weight: bold;
+            font-size: 9px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
             width: 100%;
             text-align: center;
-            font-size: 9px;
         }
 
         .wagon-number {
             font-weight: bold;
+            font-size: 9px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
             width: 100%;
             text-align: center;
-            font-size: 9px;
         }
 
-        .wagon-status {
+        .wagon-category {
+            font-size: 8px;
+            color: #555;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
             width: 100%;
             text-align: center;
-            font-size: 8px;
-            color: #555;
         }
 
         .wagon-notes {
             color: #ff0000;
             font-size: 8px;
+            font-weight: bold;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
             width: 100%;
             text-align: center;
-            font-weight: bold;
         }
 
-        /* === СТИЛИ СОДЕРЖИМОГО ПОДСКАЗОК === */
+        /* === СТИЛИ ПОДСКАЗОК === */
+        .wagon-tooltip {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 280px;
+            max-width: 280px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+            pointer-events: none;
+            font-size: 12px;
+        }
+
+        /* Специальные стили для тупика 8 */
+        .track-8 .wagon-tooltip {
+            max-width: 280px;
+            width: max-content;
+        }
+
         .tooltip-header {
             font-weight: bold;
             font-size: 14px;
             margin-bottom: 8px;
-            color: #333;
+            color: #222;
             border-bottom: 1px solid #eee;
-            padding-bottom: 5px;
+            padding-bottom: 6px;
         }
 
         .tooltip-row {
             display: flex;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
+            font-size: 12px;
         }
 
+            .tooltip-row.product-name {
+                display: flex;
+                margin-bottom: 8px;
+            }
+
+                .tooltip-row.product-name .tooltip-label {
+                    width: 70px;
+                    padding-right: 8px;
+                    align-self: flex-start;
+                    color: #555;
+                    font-weight: bold;
+                }
+
+                .tooltip-row.product-name .tooltip-value {
+                    flex: 1;
+                    white-space: normal;
+                    word-break: keep-all;
+                    overflow-wrap: break-word;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 2;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    line-height: 1.3;
+                    max-height: 2.6em;
+                    color: #333;
+                }
+
         .tooltip-label {
-            font-weight: bold;
-            min-width: 80px;
+            width: 100px;
             color: #666;
+            padding-right: 8px;
+            flex-shrink: 0;
         }
 
         .tooltip-value {
             flex: 1;
             color: #333;
+            word-break: break-word;
         }
 
         .tooltip-notes {
             margin-top: 8px;
-            padding-top: 8px;
-            border-top: 1px solid #eee;
-            color: #d9534f;
+            padding-top: 6px;
+            border-top: 1px dashed #e74c3c;
+            color: #e74c3c;
             font-weight: bold;
+            font-size: 11px;
         }
 
-        /* === МЕДИАЗАПРОСЫ === */
+        /* Позиционирование для крайних вагонов */
+        .track-8 .wagon:nth-child(-n+5) .wagon-tooltip,
+        .track-9 .wagon:nth-child(-n+5) .wagon-tooltip {
+            left: 0;
+            right: auto;
+            transform: none;
+            margin-left: 10px;
+        }
+
+        .track-8 .wagon:nth-last-child(-n+5) .wagon-tooltip,
+        .track-9 .wagon:nth-last-child(-n+5) .wagon-tooltip {
+            left: auto;
+            right: 0;
+            transform: none;
+            margin-right: 10px;
+        }
+
+        .track-4 .wagon:nth-child(-n+3) .wagon-tooltip,
+        .track-5 .wagon:nth-child(-n+3) .wagon-tooltip {
+            left: 0;
+            right: auto;
+            transform: none;
+            margin-left: 10px;
+        }
+
+        .track-4 .wagon:nth-last-child(-n+3) .wagon-tooltip,
+        .track-5 .wagon:nth-last-child(-n+3) .wagon-tooltip {
+            left: auto;
+            right: 0;
+            transform: none;
+            margin-right: 10px;
+        }
+
+        .wagon:hover .wagon-tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Анимации */
+        @@keyframes oilFlow {
+            0% {
+                background-position: 0% 0%;
+            }
+
+            50% {
+                background-position: 100% 100%;
+            }
+
+            100% {
+                background-position: 0% 0%;
+            }
+        }
+
+        /* Медиазапросы */
         @@media (min-width: 2560px) {
             .track-8 .wagon, .track-9 .wagon, .track-4 .wagon, .track-5 .wagon {
                 height: 95px;
                 font-size: 11px;
             }
 
-            .track-8 .wagon-icon,
-            .track-9 .wagon-icon,
-            .track-4 .wagon-icon,
-            .track-5 .wagon-icon {
-                width: 32px;
-                height: 32px;
-            }
-
-            .track-8 .wagon .wagon-tooltip,
-            .track-9 .wagon .wagon-tooltip,
-            .track-4 .wagon .wagon-tooltip,
-            .track-5 .wagon .wagon-tooltip {
-                width: 260px;
+            .wagon-tooltip {
                 font-size: 13px;
             }
         }
 
 
-        /* Анимация налива */
-        .wagon-loading {
-            position: relative;
-            overflow: hidden;
+        /* СПЕЦИАЛЬНЫЕ СТИЛИ ДЛЯ ТУПИКА 8 */
+        .track-8 .wagon:last-child .wagon-tooltip {
+            left: auto !important;
+            right: 0 !important;
+            transform: none !important;
+            margin-right: 10px !important;
         }
 
-            .wagon-loading::before {
-                content: "";
-                position: absolute;
-                bottom: 0;
-                left: 0;
-                right: 0;
-                height: 0;
-                background: linear-gradient(to top, rgba(46, 125, 50, 0.8), rgba(26, 42, 68, 0.8));
-                animation: fillAnimation 3s infinite alternate ease-in-out;
-                z-index: 1;
-                border-radius: 3px;
-            }
-
-            .wagon-loading .wagon-content {
-                position: relative;
-                z-index: 2;
-            }
-
-        @@keyframes fillAnimation {
-            0%
-
-        {
-            height: 0%;
-            opacity: 0.7;
-        }
-
-        100% {
-            height: 80%;
-            opacity: 0.9;
-        }
-
-        }
-
-        /* Эффект пузырьков */
-        .wagon-loading::after {
-            content: "";
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 80%;
-            background: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.8) 2%, transparent 5%) 0 0, radial-gradient(circle at 40% 60%, rgba(255, 255, 255, 0.8) 2%, transparent 5%) 20px 20px, radial-gradient(circle at 60% 40%, rgba(255, 255, 255, 0.8) 2%, transparent 5%) 40px 40px;
-            background-size: 60px 60px;
-            animation: bubbles 4s linear infinite;
-            z-index: 1;
-            opacity: 0.4;
-            border-radius: 3px;
-        }
-
-        @@keyframes bubbles {
-            0%
-
-        {
-            background-position: 0 0, 20px 20px, 40px 40px;
-        }
-
-        100% {
-            background-position: 40px -80px, 60px -60px, 80px -40px;
-        }
-
+        .track-8 .wagon:nth-last-child(-n+3) .wagon-tooltip {
+            left: auto !important;
+            right: 0 !important;
+            transform: none !important;
+            margin-right: 10px !important;
         }
 
 
-        /* Сдержанная анимация налива */
-        .wagon-loading {
-            position: relative;
-            overflow: hidden;
-            border: 1px solid rgba(46, 125, 50, 0.3); /* Тонкая подсветка */
-        }
 
-            .wagon-loading::after {
-                content: "";
-                position: absolute;
-                bottom: 0;
-                left: 0;
-                right: 0;
-                height: 0;
-                background: linear-gradient(to top, rgba(46, 125, 50, 0.15) 0%, rgba(26, 42, 68, 0.1) 100%);
-                animation: subtleFill 4s ease-in-out infinite alternate;
-                z-index: 1;
-                border-radius: 2px;
-            }
-
-        @@keyframes subtleFill {
-            0%
-
-        {
-            height: 10%;
-            opacity: 0.3;
-        }
-
-        100% {
-            height: 70%;
-            opacity: 0.6;
-        }
-
-        }
-
-        /* Едва заметные пузырьки */
-        .wagon-loading .wagon-icon {
-            position: relative;
-        }
-
-            .wagon-loading .wagon-icon::before {
-                content: "";
-                position: absolute;
-                bottom: 15%;
-                left: 50%;
-                width: 4px;
-                height: 4px;
-                background: rgba(255, 255, 255, 0.5);
-                border-radius: 50%;
-                animation: bubbleRise 3s ease-in infinite;
-                opacity: 0;
-            }
-
-        @@keyframes bubbleRise {
-            0%
-
-        {
-            transform: translate(-50%, 0) scale(0.8);
-            opacity: 0;
-        }
-
-        20% {
-            opacity: 0.5;
-        }
-
-        100% {
-            transform: translate(-50%, -40px) scale(1.2);
-            opacity: 0;
-        }
-
-        }
-
-        /* Добавляем несколько пузырьков с задержкой */
-        .wagon-loading .wagon-icon::after {
-            content: "";
-            position: absolute;
-            bottom: 20%;
-            left: 40%;
-            width: 3px;
-            height: 3px;
-            background: rgba(255, 255, 255, 0.4);
-            border-radius: 50%;
-            animation: bubbleRise 3.5s ease-in infinite 0.5s;
-            opacity: 0;
-        }
-
-        /* Спокойный эффект налива */
-        .wagon-loading {
-            position: relative;
-            border: 1px solid rgba(46, 125, 50, 0.3); /* Тонкая подсветка */
-        }
-
-            .wagon-loading::after {
-                content: "";
-                position: absolute;
-                bottom: 0;
-                left: 0;
-                right: 0;
-                height: 70%; /* Фиксированный уровень заполнения */
-                background: linear-gradient(to top, rgba(46, 125, 50, 0.1) 0%, rgba(26, 42, 68, 0.05) 100%);
-                z-index: 1;
-                border-radius: 2px;
-                opacity: 0;
-                transition: opacity 0.5s ease;
-            }
-
-            .wagon-loading:hover::after {
-                opacity: 0.7; /* Проявляется только при наведении */
-            }
-
-            /* Едва заметные статичные пузырьки */
-            .wagon-loading .wagon-icon {
-                position: relative;
-            }
-
-                .wagon-loading .wagon-icon::before,
-                .wagon-loading .wagon-icon::after {
-                    content: "";
-                    position: absolute;
-                    background: rgba(255, 255, 255, 0.3);
-                    border-radius: 50%;
-                    opacity: 0;
-                    transition: opacity 0.3s ease;
-                }
-
-            .wagon-loading:hover .wagon-icon::before {
-                width: 3px;
-                height: 3px;
-                bottom: 25%;
-                left: 30%;
-                opacity: 0.5;
-            }
-
-            .wagon-loading:hover .wagon-icon::after {
-                width: 2px;
-                height: 2px;
-                bottom: 35%;
-                left: 60%;
-                opacity: 0.4;
-            }
     </style>
 </head>
 <body>
@@ -669,31 +499,28 @@
                     <div class="wagons-container">
                         @foreach (var wagon in track.Wagons)
                         {
-                            <div class="wagon @(wagon.Notes == "РХ" ? "defective" : "") ">
+                            <div class="wagon @(wagon.Notes == "РХ" ? "defective" : "")">
                                 <div class="wagon-fuel">@wagon.Product</div>
                                 <img src="~/images/tank.png" alt="Вагон" class="wagon-icon">
                                 <div class="wagon-number">@wagon.Number</div>
-                                @* <div class="wagon-status">@(wagon.Status.Length > 3 ? wagon.Status.Substring(0, 3) : wagon.Status)</div> *@
                                 <div class="wagon-category">@wagon.Category</div>
                                 @if (!string.IsNullOrEmpty(wagon.Notes))
                                 {
                                     <div class="wagon-notes">@wagon.Notes</div>
                                 }
 
-
-                                <!-- Всплывающее окно с информацией о вагоне -->
                                 <div class="wagon-tooltip">
                                     <div class="tooltip-header">Вагон @wagon.Number</div>
-                                    <div class="tooltip-row">
+                                    <div class="tooltip-row product-name">
                                         <span class="tooltip-label">Топливо:</span>
-                                        <span class="tooltip-value">@wagon.ProductFullName</span>
+                                        <span class="tooltip-value" title="@wagon.ProductFullName">@wagon.ProductFullName</span>
                                     </div>
                                     <div class="tooltip-row">
                                         <span class="tooltip-label">Тип:</span>
                                         <span class="tooltip-value">@wagon.LoadCapacity</span>
                                     </div>
                                     <div class="tooltip-row">
-                                        <span class="tooltip-label">Грузоподъемность:</span>
+                                        <span class="tooltip-label">ГП:</span>
                                         <span class="tooltip-value">@wagon.LoadCapacity</span>
                                     </div>
                                     <div class="tooltip-row">
@@ -715,21 +542,68 @@
                 </div>
             }
         </div>
-        <div class="additional-content">
-            <h2>Дополнительный контент</h2>
-            <p>Здесь можно разместить дополнительную информацию или панели управления.</p>
-        </div>
     </div>
 
     <script>
         $(document).ready(function() {
-            // Синхронизация позиций вагонов 4 и 5 под тупиком 9
+            // Синхронизация позиций вагонов
             var track9Wagons = $('.track-9 .wagons-container .wagon');
             $('.track-4 .wagons-container .wagon, .track-5 .wagons-container .wagon').each(function(index) {
                 if (index < track9Wagons.length) {
                     var col9 = $(track9Wagons[index]).css('grid-column-start');
                     $(this).css('grid-column', col9);
                 }
+            });
+
+            // Специальная обработка для тупика 8
+            function adjustTrack8Tooltips() {
+                $('.track-8 .wagon').each(function() {
+                    var wagon = $(this);
+                    var tooltip = wagon.find('.wagon-tooltip');
+                    var wagonPos = wagon.offset();
+                    var tooltipWidth = tooltip.outerWidth();
+                    var windowWidth = $(window).width();
+
+                    // Для последних 3 вагонов прижимаем подсказку к правому краю
+                    if (wagon.index() >= wagon.parent().children().length - 3) {
+                        tooltip.css({
+                            'left': 'auto',
+                            'right': '0',
+                            'transform': 'none',
+                            'margin-right': '10px'
+                        });
+                    }
+                    // Для остальных вагонов стандартное позиционирование
+                    else {
+                        tooltip.css({
+                            'left': '50%',
+                            'right': 'auto',
+                            'transform': 'translateX(-50%)',
+                            'margin-right': '0'
+                        });
+
+                        // Проверка на выход за правый край
+                        if (wagonPos.left + (tooltipWidth / 2) > windowWidth) {
+                            tooltip.css({
+                                'left': 'auto',
+                                'right': '0',
+                                'transform': 'none',
+                                'margin-right': '10px'
+                            });
+                        }
+                    }
+                });
+            }
+
+            // Применяем при загрузке и наведении
+            adjustTrack8Tooltips();
+            $('.track-8 .wagon').hover(function() {
+                adjustTrack8Tooltips();
+            });
+
+            // Также применяем при изменении размера окна
+            $(window).resize(function() {
+                adjustTrack8Tooltips();
             });
         });
     </script>
