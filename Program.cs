@@ -1,11 +1,14 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using RailwayDepot.Data;
+using System.Net.Http.Headers;
 
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+// Регистрация HttpClient и DepotApiService
+builder.Services.AddHttpClient<DepotApiService>();
 
 // Register DbContext
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -13,7 +16,6 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 // Register fake repository
 builder.Services.AddSingleton<ITrackRepository, FakeDepotRepository>();
-
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

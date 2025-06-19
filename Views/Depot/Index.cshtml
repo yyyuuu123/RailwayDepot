@@ -1,5 +1,5 @@
-﻿@model List<RailwayDepot.Models.Track>
-
+﻿@* @model List<RailwayDepot.Models.Track> *@
+@model List<RailwayDepot.ViewModels.TrackViewModel>
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -375,6 +375,162 @@
                 font-size: 13px;
             }
         }
+
+
+        /* Анимация налива */
+        .wagon-loading {
+            position: relative;
+            overflow: hidden;
+        }
+
+            .wagon-loading::before {
+                content: "";
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 0;
+                background: linear-gradient(to top, rgba(46, 125, 50, 0.8), rgba(26, 42, 68, 0.8));
+                animation: fillAnimation 3s infinite alternate ease-in-out;
+                z-index: 1;
+                border-radius: 3px;
+            }
+
+            .wagon-loading .wagon-content {
+                position: relative;
+                z-index: 2;
+            }
+
+        @@keyframes fillAnimation {
+            0%
+
+        {
+            height: 0%;
+            opacity: 0.7;
+        }
+
+        100% {
+            height: 80%;
+            opacity: 0.9;
+        }
+
+        }
+
+        /* Эффект пузырьков */
+        .wagon-loading::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80%;
+            background: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.8) 2%, transparent 5%) 0 0, radial-gradient(circle at 40% 60%, rgba(255, 255, 255, 0.8) 2%, transparent 5%) 20px 20px, radial-gradient(circle at 60% 40%, rgba(255, 255, 255, 0.8) 2%, transparent 5%) 40px 40px;
+            background-size: 60px 60px;
+            animation: bubbles 4s linear infinite;
+            z-index: 1;
+            opacity: 0.4;
+            border-radius: 3px;
+        }
+
+        @@keyframes bubbles {
+            0%
+
+        {
+            background-position: 0 0, 20px 20px, 40px 40px;
+        }
+
+        100% {
+            background-position: 40px -80px, 60px -60px, 80px -40px;
+        }
+
+        }
+
+
+        /* Сдержанная анимация налива */
+        .wagon-loading {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(46, 125, 50, 0.3); /* Тонкая подсветка */
+        }
+
+            .wagon-loading::after {
+                content: "";
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 0;
+                background: linear-gradient(to top, rgba(46, 125, 50, 0.15) 0%, rgba(26, 42, 68, 0.1) 100%);
+                animation: subtleFill 4s ease-in-out infinite alternate;
+                z-index: 1;
+                border-radius: 2px;
+            }
+
+        @@keyframes subtleFill {
+            0%
+
+        {
+            height: 10%;
+            opacity: 0.3;
+        }
+
+        100% {
+            height: 70%;
+            opacity: 0.6;
+        }
+
+        }
+
+        /* Едва заметные пузырьки */
+        .wagon-loading .wagon-icon {
+            position: relative;
+        }
+
+            .wagon-loading .wagon-icon::before {
+                content: "";
+                position: absolute;
+                bottom: 15%;
+                left: 50%;
+                width: 4px;
+                height: 4px;
+                background: rgba(255, 255, 255, 0.5);
+                border-radius: 50%;
+                animation: bubbleRise 3s ease-in infinite;
+                opacity: 0;
+            }
+
+        @@keyframes bubbleRise {
+            0%
+
+        {
+            transform: translate(-50%, 0) scale(0.8);
+            opacity: 0;
+        }
+
+        20% {
+            opacity: 0.5;
+        }
+
+        100% {
+            transform: translate(-50%, -40px) scale(1.2);
+            opacity: 0;
+        }
+
+        }
+
+        /* Добавляем несколько пузырьков с задержкой */
+        .wagon-loading .wagon-icon::after {
+            content: "";
+            position: absolute;
+            bottom: 20%;
+            left: 40%;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            animation: bubbleRise 3.5s ease-in infinite 0.5s;
+            opacity: 0;
+        }
     </style>
 </head>
 <body>
@@ -390,27 +546,68 @@
                         <div class="track-status">
                             <div class="status-item">
                                 <span class="status-label">Постановка:</span>
-                                <span class="status-value">@DateTime.Now.AddHours(-2).ToString("HH:mm")</span>
+                                <span class="status-value">
+                                    @if (!string.IsNullOrEmpty(track.DeliveryTime) && track.DeliveryTime != "01.01.0001 0:00:00")
+                                    {
+                                        @DateTime.Parse(track.DeliveryTime).ToString("HH:mm")
+                                    }
+                                    else
+                                    {
+                                        <text>Нет данных</text>
+                                    }
+                                </span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Осмотр:</span>
+                                <span class="status-value">
+                                    @if (!string.IsNullOrEmpty(track.InspectionEnd) && track.InspectionEnd != "01.01.0001 0:00:00")
+                                    {
+                                        @DateTime.Parse(track.InspectionEnd).ToString("HH:mm")
+                                    }
+                                    else
+                                    {
+                                        <text>Нет данных</text>
+                                    }
+                                </span>
                             </div>
                             <div class="status-item">
                                 <span class="status-label">Налив:</span>
-                                <span class="status-value">@DateTime.Now.AddHours(-1).ToString("HH:mm")</span>
+                                <span class="status-value">
+                                    @if (!string.IsNullOrEmpty(track.LoadingEnd) && track.LoadingEnd != "01.01.0001 0:00:00")
+                                    {
+                                        @DateTime.Parse(track.LoadingEnd).ToString("HH:mm")
+                                    }
+                                    else
+                                    {
+                                        <text>Нет данных</text>
+                                    }
+                                </span>
                             </div>
                             <div class="status-item">
-                                <span class="status-label">Замеру:</span>
-                                <span class="status-value">@DateTime.Now.ToString("HH:mm")</span>
+                                <span class="status-label">Пломбировка:</span>
+                                <span class="status-value">
+                                    @if (!string.IsNullOrEmpty(track.SealingEnd) && track.SealingEnd != "01.01.0001 0:00:00")
+                                    {
+                                        @DateTime.Parse(track.SealingEnd).ToString("HH:mm")
+                                    }
+                                    else
+                                    {
+                                        <text>Нет данных</text>
+                                    }
+                                </span>
                             </div>
                             <div class="status-item">
-                                <span class="status-label">Уведом.:</span>
-                                <span class="status-value">@DateTime.Now.AddMinutes(15).ToString("HH:mm")</span>
-                            </div>
-                            <div class="status-item">
-                                <span class="status-label">Памятка:</span>
-                                <span class="status-value">@DateTime.Now.AddMinutes(30).ToString("HH:mm")</span>
-                            </div>
-                            <div class="status-item">
-                                <span class="status-label">Снятие:</span>
-                                <span class="status-value">@DateTime.Now.AddHours(1).ToString("HH:mm")</span>
+                                <span class="status-label">Разрешение:</span>
+                                <span class="status-value">
+                                    @if (!string.IsNullOrEmpty(track.ReleasePermission) && track.ReleasePermission != "01.01.0001 0:00:00")
+                                    {
+                                        @DateTime.Parse(track.ReleasePermission).ToString("HH:mm")
+                                    }
+                                    else
+                                    {
+                                        <text>Нет данных</text>
+                                    }
+                                </span>
                             </div>
                         </div>
                     </div>
@@ -421,18 +618,24 @@
                                 <div class="wagon-fuel">@wagon.Product</div>
                                 <img src="~/images/tank.png" alt="Вагон" class="wagon-icon">
                                 <div class="wagon-number">@wagon.Number</div>
-                                <div class="wagon-status">@(wagon.Status.Length > 3 ? wagon.Status.Substring(0, 3) : wagon.Status)</div>
+                                @* <div class="wagon-status">@(wagon.Status.Length > 3 ? wagon.Status.Substring(0, 3) : wagon.Status)</div> *@
+                                <div class="wagon-category">@wagon.Category</div>
                                 @if (!string.IsNullOrEmpty(wagon.Notes))
                                 {
                                     <div class="wagon-notes">@wagon.Notes</div>
                                 }
+
 
                                 <!-- Всплывающее окно с информацией о вагоне -->
                                 <div class="wagon-tooltip">
                                     <div class="tooltip-header">Вагон @wagon.Number</div>
                                     <div class="tooltip-row">
                                         <span class="tooltip-label">Топливо:</span>
-                                        <span class="tooltip-value">@wagon.Product</span>
+                                        <span class="tooltip-value">@wagon.ProductFullName</span>
+                                    </div>
+                                    <div class="tooltip-row">
+                                        <span class="tooltip-label">Грузоподъемность:</span>
+                                        <span class="tooltip-value">@wagon.LoadCapacity</span>
                                     </div>
                                     <div class="tooltip-row">
                                         <span class="tooltip-label">Статус:</span>
