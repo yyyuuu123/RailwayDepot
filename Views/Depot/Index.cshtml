@@ -262,11 +262,16 @@
             font-size: 12px;
         }
 
-        /* Специальные стили для тупика 8 */
-        .track-8 .wagon-tooltip {
-            max-width: 280px;
-            width: max-content;
+        /* СПЕЦИАЛЬНЫЕ СТИЛИ ДЛЯ ТУПИКА 8 */
+        .track-8 .wagon:first-child .wagon-tooltip,
+        .track-8 .wagon:nth-child(2) .wagon-tooltip,
+        .track-8 .wagon:nth-child(3) .wagon-tooltip {
+            left: 0 !important;
+            right: auto !important;
+            transform: none !important;
+            margin-left: 10px !important;
         }
+
 
         .tooltip-header {
             font-weight: bold;
@@ -400,7 +405,9 @@
 
 
         /* СПЕЦИАЛЬНЫЕ СТИЛИ ДЛЯ ТУПИКА 8 */
-        .track-8 .wagon:last-child .wagon-tooltip {
+        .track-8 .wagon:last-child .wagon-tooltip,
+        .track-8 .wagon:nth-last-child(2) .wagon-tooltip,
+        .track-8 .wagon:nth-last-child(3) .wagon-tooltip {
             left: auto !important;
             right: 0 !important;
             transform: none !important;
@@ -413,8 +420,6 @@
             transform: none !important;
             margin-right: 10px !important;
         }
-
-
 
     </style>
 </head>
@@ -443,11 +448,11 @@
                                 </span>
                             </div>
                             <div class="status-item">
-                                <span class="status-label">Осмотр:</span>
+                                <span class="status-label">Налив:</span>
                                 <span class="status-value">
-                                    @if (!string.IsNullOrEmpty(track.InspectionEnd) && track.InspectionEnd != "01.01.0001 0:00:00")
+                                    @if (!string.IsNullOrEmpty(track.LoadingNotice) && track.LoadingNotice != "01.01.0001 0:00:00")
                                     {
-                                        @DateTime.Parse(track.InspectionEnd).ToString("HH:mm")
+                                        @DateTime.Parse(track.LoadingNotice).ToString("HH:mm")
                                     }
                                     else
                                     {
@@ -456,7 +461,7 @@
                                 </span>
                             </div>
                             <div class="status-item">
-                                <span class="status-label">Налив:</span>
+                                <span class="status-label">Замеры:</span>
                                 <span class="status-value">
                                     @if (!string.IsNullOrEmpty(track.LoadingEnd) && track.LoadingEnd != "01.01.0001 0:00:00")
                                     {
@@ -469,7 +474,7 @@
                                 </span>
                             </div>
                             <div class="status-item">
-                                <span class="status-label">Пломбировка:</span>
+                                <span class="status-label">Уведомление:</span>
                                 <span class="status-value">
                                     @if (!string.IsNullOrEmpty(track.SealingEnd) && track.SealingEnd != "01.01.0001 0:00:00")
                                     {
@@ -482,7 +487,21 @@
                                 </span>
                             </div>
                             <div class="status-item">
-                                <span class="status-label">Разрешение:</span>
+                                <span class="status-label">Памятка:</span>
+                                <span class="status-value">
+                                    @if (!string.IsNullOrEmpty(track.ReleasePermission) && track.ReleasePermission != "01.01.0001 0:00:00")
+                                    {
+                                        @DateTime.Parse(track.ReleasePermission).ToString("HH:mm")
+                                    }
+                                    else
+                                    {
+                                        <text>Нет данных</text>
+                                    }
+                                </span>
+                            </div>
+
+                            <div class="status-item">
+                                <span class="status-label">Снятие:</span>
                                 <span class="status-value">
                                     @if (!string.IsNullOrEmpty(track.ReleasePermission) && track.ReleasePermission != "01.01.0001 0:00:00")
                                     {
@@ -563,9 +582,20 @@
                     var wagonPos = wagon.offset();
                     var tooltipWidth = tooltip.outerWidth();
                     var windowWidth = $(window).width();
+                    var wagonIndex = wagon.index();
+                    var totalWagons = wagon.parent().children().length;
 
+                    // Для первых 3 вагонов прижимаем подсказку к левому краю
+                    if (wagonIndex < 3) {
+                        tooltip.css({
+                            'left': '0',
+                            'right': 'auto',
+                            'transform': 'none',
+                            'margin-left': '10px'
+                        });
+                    }
                     // Для последних 3 вагонов прижимаем подсказку к правому краю
-                    if (wagon.index() >= wagon.parent().children().length - 3) {
+                    else if (wagonIndex >= totalWagons - 3) {
                         tooltip.css({
                             'left': 'auto',
                             'right': '0',
@@ -573,12 +603,13 @@
                             'margin-right': '10px'
                         });
                     }
-                    // Для остальных вагонов стандартное позиционирование
+                    // Для средних вагонов стандартное позиционирование с проверкой границ
                     else {
                         tooltip.css({
                             'left': '50%',
                             'right': 'auto',
                             'transform': 'translateX(-50%)',
+                            'margin-left': '0',
                             'margin-right': '0'
                         });
 
@@ -589,6 +620,15 @@
                                 'right': '0',
                                 'transform': 'none',
                                 'margin-right': '10px'
+                            });
+                        }
+                        // Проверка на выход за левый край
+                        else if (wagonPos.left - (tooltipWidth / 2) < 0) {
+                            tooltip.css({
+                                'left': '0',
+                                'right': 'auto',
+                                'transform': 'none',
+                                'margin-left': '10px'
                             });
                         }
                     }

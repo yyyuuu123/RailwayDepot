@@ -16,7 +16,7 @@ namespace RailwayDepot.Models
         public string WagonCategory { get; set; }
         public string RHNumber { get; set; }
         public string LineNumber { get; set; }
-        public int LoadСapacity { get; set; }
+        public double LoadСapacity { get; set; }
         public string Model { get; set; }
     }
 }
