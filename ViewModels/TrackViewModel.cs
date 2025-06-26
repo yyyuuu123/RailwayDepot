@@ -14,5 +14,7 @@
         public string SealingEnd { get; set; }
         public string ReleasePermission { get; set; }
         public string OperationCompletion { get; set; }
+        public string WagonRemoval { get; set; }
+
     }
 }

@@ -77,6 +77,7 @@ public class DepotApiService
                     SealingEnd = loadingDate.SealingEnd,
                     ReleasePermission = loadingDate.ReleasePermission,
                     OperationCompletion = loadingDate.OperationCompletion,
+                    WagonRemoval = loadingDate.WagonRemoval,
                     Wagons = new List<WagonViewModel>()
                 };
 

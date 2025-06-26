@@ -1,5 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Localization;
+using Microsoft.EntityFrameworkCore;
 using RailwayDepot.Data;
+using System.Globalization;
 using System.Net.Http.Headers;
 
 
@@ -16,6 +18,20 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 // Register fake repository
 builder.Services.AddSingleton<ITrackRepository, FakeDepotRepository>();
+
+
+// Добавьте перед Build():
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    options.DefaultRequestCulture = new RequestCulture("ru-RU");
+    options.SupportedCultures = new List<CultureInfo> { new("ru-RU") };
+    options.SupportedUICultures = new List<CultureInfo> { new("ru-RU") };
+});
+
+
+
+
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

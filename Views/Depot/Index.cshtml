@@ -1,12 +1,19 @@
-﻿@model List<RailwayDepot.ViewModels.TrackViewModel>
+﻿@using RailwayDepot.Helpers
+@model List<RailwayDepot.ViewModels.TrackViewModel>
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Мониторинг налива</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+@*     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> *@
+@*     <link href="~/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="~/lib/jquery/jquery.min.js"></script>
+<script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script> *@
     <style>
 
         /* ==================== БАЗОВЫЕ СТИЛИ ==================== */
@@ -516,7 +523,7 @@
                                 <span class="status-value">
                                     @if (!string.IsNullOrEmpty(track.LoadingNotice) && track.LoadingNotice != "01.01.0001 0:00:00")
                                     {
-                                        @DateTime.Parse(track.LoadingNotice).ToString("HH:mm")
+                                        @DateTime.Parse(track.LoadingNotice, new System.Globalization.CultureInfo("ru-RU")).ToString("HH:mm")
                                     }
                                     else
                                     {
@@ -527,54 +534,26 @@
                             <div class="status-item">
                                 <span class="status-label">Замеры:</span>
                                 <span class="status-value">
-                                    @if (!string.IsNullOrEmpty(track.LoadingEnd) && track.LoadingEnd != "01.01.0001 0:00:00")
-                                    {
-                                        @DateTime.Parse(track.LoadingEnd).ToString("HH:mm")
-                                    }
-                                    else
-                                    {
-                                        <text>Нет данных</text>
-                                    }
+                                        @DateTimeHelper.ParseAndFormatDateTime(track.LoadingEnd)
                                 </span>
                             </div>
                             <div class="status-item">
                                 <span class="status-label">Уведомление:</span>
                                 <span class="status-value">
-                                    @if (!string.IsNullOrEmpty(track.SealingEnd) && track.SealingEnd != "01.01.0001 0:00:00")
-                                    {
-                                        @DateTime.Parse(track.SealingEnd).ToString("HH:mm")
-                                    }
-                                    else
-                                    {
-                                        <text>Нет данных</text>
-                                    }
+                                    @DateTimeHelper.ParseAndFormatDateTime(track.SealingEnd)
                                 </span>
                             </div>
                             <div class="status-item">
                                 <span class="status-label">Памятка:</span>
                                 <span class="status-value">
-                                    @if (!string.IsNullOrEmpty(track.ReleasePermission) && track.ReleasePermission != "01.01.0001 0:00:00")
-                                    {
-                                        @DateTime.Parse(track.ReleasePermission).ToString("HH:mm")
-                                    }
-                                    else
-                                    {
-                                        <text>Нет данных</text>
-                                    }
+                                    @DateTimeHelper.ParseAndFormatDateTime(track.ReleasePermission)
                                 </span>
                             </div>
 
                             <div class="status-item">
                                 <span class="status-label">Снятие:</span>
                                 <span class="status-value">
-                                    @if (!string.IsNullOrEmpty(track.ReleasePermission) && track.ReleasePermission != "01.01.0001 0:00:00")
-                                    {
-                                        @DateTime.Parse(track.ReleasePermission).ToString("HH:mm")
-                                    }
-                                    else
-                                    {
-                                        <text>Нет данных</text>
-                                    }
+                                    @DateTimeHelper.ParseAndFormatDateTime(track.WagonRemoval)
                                 </span>
                             </div>
                         </div>
@@ -628,6 +607,7 @@
     </div>
 
     <script>
+        if (typeof jQuery !== 'undefined') {
         $(document).ready(function() {
             // Синхронизация позиций вагонов
             var track9Wagons = $('.track-9 .wagons-container .wagon');
@@ -710,6 +690,7 @@
                 adjustTrack8Tooltips();
             });
         });
+        }
     </script>
 </body>
 </html>

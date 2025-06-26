@@ -7,7 +7,7 @@ namespace RailwayDepot.Models
     public class Track
     {
         public int Number { get; set; }
-        public string OperationStatus { get; set; } // Добавляем отсутствующее свойство
+        public string OperationStatus { get; set; }
         public List<WagonViewModel> Wagons { get; set; } = new List<WagonViewModel>();
 
         // Добавленные свойства для времени операций
@@ -18,5 +18,7 @@ namespace RailwayDepot.Models
         public string SealingEnd { get; set; }
         public string ReleasePermission { get; set; }
         public string OperationCompletion { get; set; }
+        public string WagonRemoval { get; set; }
+
     }
 }
