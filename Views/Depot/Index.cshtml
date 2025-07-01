@@ -9,67 +9,136 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
-@*     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> *@
-@*     <link href="~/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-<script src="~/lib/jquery/jquery.min.js"></script>
-<script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script> *@
     <style>
-
         /* ==================== БАЗОВЫЕ СТИЛИ ==================== */
-        /* Основные настройки страницы */
         body {
             margin: 0;
             padding: 0;
             font-family: Arial, sans-serif;
             background-color: #f5f5f5;
-            overflow-x: hidden; /* Скрываем горизонтальный скролл */
+            overflow-x: hidden;
         }
 
-        /* Основной контейнер */
         .container {
-            margin-left: 1px; /* Небольшой отступ слева */
+            margin-left: 1px;
             padding: 15px;
             width: 100%;
-            max-width: none; /* Убираем ограничение максимальной ширины */
+            max-width: none;
         }
 
         /* ==================== СТРУКТУРА ТУПИКОВ ==================== */
-        /* Контейнер для всех тупиков */
         .tracks-container {
             display: flex;
             flex-direction: column;
-            gap: 15px; /* Расстояние между тупиками */
+            gap: 15px;
             width: 100%;
         }
 
-        /* Карточка тупика (общие стили) */
         .track-card {
             background: white;
             border-radius: 8px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
             position: relative;
-            overflow: visible !important; /* Важно для корректного отображения подсказок */
+            overflow: visible !important;
+        }
+
+        /* ==================== ЗАГОЛОВКИ ТУПИКОВ ==================== */
+        .track-header {
+            display: flex;
+            flex-direction: column;
+            padding: 8px 12px;
+            background: #f0f0f0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .track-title {
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .track-number {
+            min-width: 140px;
+            white-space: nowrap;
+        }
+
+        /* ==================== СТИЛИ СТАТУСОВ ==================== */
+        .track-status {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+            padding: 8px 0;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 10px;
+            background-color: white;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s ease;
+        }
+
+            .status-item:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+                background-color: #f0f7ff;
+            }
+
+        .status-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #555;
+            white-space: nowrap;
+        }
+
+        .status-value {
+            font-size: 14px;
+            font-weight: 700;
+            min-width: 50px;
+            text-align: center;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .time-value {
+            color: #2c7be5;
+            background-color: #e6f0fd;
+        }
+
+        .time-placeholder {
+            color: #6c757d;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .no-data {
+            color: #dc3545;
+            background-color: #f8d7da;
         }
 
         /* ==================== СТИЛИ ВАГОНОВ ==================== */
-        /* Общие стили для всех вагонов */
         .track-8 .wagon,
         .track-9 .wagon,
         .track-4 .wagon,
         .track-5 .wagon {
-            min-width: 100px; /* Увеличенная минимальная ширина */
+            min-width: 100px;
             width: 100%;
-            max-width: 150px; /* Увеличенная максимальная ширина */
-            height: 120px; /* Фиксированная высота вместо calc */
+            max-width: 150px;
+            height: 120px;
             min-height: 120px;
             max-height: 140px;
             padding: 5px;
-            font-size: 14px; /* Фиксированный размер шрифта вместо vw */
+            font-size: 14px;
             box-sizing: border-box;
             position: relative;
             border: 1px solid #ddd;
-            border-radius: 6px; /* Увеличенный радиус */
+            border-radius: 6px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -79,104 +148,49 @@
             color: #333;
         }
 
-        /* Иконки вагонов */
         .track-8 .wagon-icon,
         .track-9 .wagon-icon,
         .track-4 .wagon-icon,
         .track-5 .wagon-icon {
-            width: 50px; /* Увеличенный размер */
-            height: 50px; /* Фиксированная высота */
-            max-width: none; /* Убрано ограничение */
+            width: 50px;
+            height: 50px;
+            max-width: none;
         }
+
         /* ==================== ТУПИКИ 8 И 9 (ГОРИЗОНТАЛЬНЫЕ) ==================== */
         .track-8, .track-9 {
             width: 100%;
             overflow-x: auto;
         }
 
-            /* Контейнер для вагонов в тупиках 8 и 9 */
             .track-8 .wagons-container,
             .track-9 .wagons-container {
                 display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); /* Автоподбор колонок */
+                grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
                 gap: 2px;
                 padding: 10px;
                 width: 100%;
-                min-width: min-content; /* Минимальная ширина по содержимому */
+                min-width: min-content;
                 position: relative;
                 overflow: visible !important;
             }
 
         /* ==================== ТУПИКИ 4 И 5 (ВЕРТИКАЛЬНЫЕ) ==================== */
         .track-4, .track-5 {
-            width: fit-content; /* Ширина по содержимому */
+            width: fit-content;
             overflow: visible !important;
-             /* ПРОБЛЕМА: Использование vw в calc может давать неожиданные результаты */
-           /*  max-width: calc(12 * 6vw + 11 * 2px + 20px); */ /* Адаптивная максимальная ширина */ */
         }
 
-            /* Контейнер для вагонов в тупиках 4 и 5 */
             .track-4 .wagons-container,
             .track-5 .wagons-container {
                 display: grid;
-                grid-template-columns: repeat(12, 1fr); /* Фиксированное 12 колонок */
+                grid-template-columns: repeat(12, 1fr);
                 gap: 2px;
                 padding: 10px;
                 width: max-content;
                 position: relative;
                 overflow: visible !important;
             }
-
-
-
-        /* ==================== ЗАГОЛОВКИ ТУПИКОВ ==================== */
-        .track-title {
-            display: flex;
-            align-items: center;
-            font-size: 18px;
-            font-weight: bold;
-            padding: 8px 12px;
-            background: #f0f0f0;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .track-number {
-            min-width: 140px;
-            white-space: nowrap; /* Запрет переноса текста */
-        }
-
-        /* Блок статусов */
-        .track-status {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px 15px; /* Расстояние между элементами */
-            margin-left: 10px;
-            font-size: 13px;
-            font-weight: normal;
-        }
-
-        /* Элемент статуса */
-        .status-item {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .status-label {
-            color: #666;
-            white-space: nowrap;
-        }
-
-        .status-value {
-            font-weight: bold;
-            color: #333;
-            min-width: 50px;
-            text-align: center;
-            background: #e9e9e9;
-            padding: 2px 5px;
-            border-radius: 3px;
-            font-family: 'Courier New', monospace; /* Моноширинный шрифт для цифр */
-        }
 
         /* ==================== ВНУТРЕННИЕ ЭЛЕМЕНТЫ ВАГОНОВ ==================== */
         .wagon {
@@ -188,51 +202,48 @@
             .wagon:hover {
                 transform: scale(1.05);
                 box-shadow: 0 4px 12px rgba(10, 50, 20, 0.5);
-                z-index: 100; /* Поднимаем над другими элементами */
+                z-index: 100;
             }
 
-            /* Стиль для дефектных вагонов */
             .wagon.defective {
                 background: #ff0000;
                 color: #fff;
             }
 
-        /* Текст в вагонах */
         .wagon-fuel,
         .wagon-number {
             font-weight: bold;
-            font-size: 14px; /* Увеличенный размер */
+            font-size: 14px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
             width: 100%;
             text-align: center;
-            margin: 2px 0; /* Добавлен отступ */
+            margin: 2px 0;
             line-height: 1.1 !important;
         }
 
         .wagon-category {
-            font-size: 12px; /* Увеличенный размер */
+            font-size: 12px;
             color: #555;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
             width: 100%;
             text-align: center;
-            margin: 2px 0; /* Добавлен отступ */
+            margin: 2px 0;
         }
-
 
         .wagon-notes {
             color: #ff0000;
-            font-size: 12px; /* Увеличенный размер */
+            font-size: 12px;
             font-weight: bold;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
             width: 100%;
             text-align: center;
-            margin: 2px 0; /* Добавлен отступ */
+            margin: 2px 0;
         }
 
         /* ==================== ПОДСКАЗКИ ==================== */
@@ -252,11 +263,15 @@
             opacity: 0;
             visibility: hidden;
             transition: all 0.2s ease;
-            pointer-events: none; /* Чтобы не мешали взаимодействию */
+            pointer-events: none;
             font-size: 12px;
         }
 
-        /* Специальное позиционирование для первых вагонов */
+        .wagon:hover .wagon-tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
         .track-8 .wagon:first-child .wagon-tooltip,
         .track-8 .wagon:nth-child(2) .wagon-tooltip,
         .track-8 .wagon:nth-child(3) .wagon-tooltip {
@@ -266,7 +281,16 @@
             margin-left: 10px !important;
         }
 
-        /* Заголовок подсказки */
+        .track-8 .wagon:nth-last-child(-n+3) .wagon-tooltip,
+        .track-9 .wagon:nth-last-child(-n+3) .wagon-tooltip,
+        .track-4 .wagon:nth-last-child(-n+3) .wagon-tooltip,
+        .track-5 .wagon:nth-last-child(-n+3) .wagon-tooltip {
+            left: auto !important;
+            right: 0 !important;
+            transform: none !important;
+            margin-right: 10px !important;
+        }
+
         .tooltip-header {
             font-weight: bold;
             font-size: 14px;
@@ -276,34 +300,29 @@
             padding-bottom: 6px;
         }
 
-        /* Строки в подсказке */
         .tooltip-row {
             display: flex;
             margin-bottom: 6px;
             font-size: 12px;
         }
 
-            /* Специальный стиль для названия продукта */
             .tooltip-row.product-name {
                 margin-bottom: 8px;
             }
 
-        /* Метки в подсказке */
         .tooltip-label {
             width: 100px;
             color: #666;
             padding-right: 8px;
-            flex-shrink: 0; /* Запрещаем уменьшение */
+            flex-shrink: 0;
         }
 
-        /* Значения в подсказке */
         .tooltip-value {
             flex: 1;
             color: #333;
-            word-break: break-word; /* Перенос длинных слов */
+            word-break: break-word;
         }
 
-        /* Примечания в подсказке */
         .tooltip-notes {
             margin-top: 8px;
             padding-top: 6px;
@@ -313,55 +332,22 @@
             font-size: 11px;
         }
 
-        /* ==================== ПОЗИЦИОНИРОВАНИЕ ПОДСКАЗОК ==================== */
-        /* Для первых вагонов в ряду */
-        .track-8 .wagon:nth-child(-n+5) .wagon-tooltip,
-        .track-9 .wagon:nth-child(-n+5) .wagon-tooltip,
-        .track-4 .wagon:nth-child(-n+3) .wagon-tooltip,
-        .track-5 .wagon:nth-child(-n+3) .wagon-tooltip {
-            left: 0;
-            right: auto;
-            transform: none;
-            margin-left: 10px;
-        }
-
-        /* Для последних вагонов в ряду */
-        .track-8 .wagon:nth-last-child(-n+5) .wagon-tooltip,
-        .track-9 .wagon:nth-last-child(-n+5) .wagon-tooltip,
-        .track-4 .wagon:nth-last-child(-n+3) .wagon-tooltip,
-        .track-5 .wagon:nth-last-child(-n+3) .wagon-tooltip {
-            left: auto;
-            right: 0;
-            transform: none;
-            margin-right: 10px;
-        }
-
-        /* Показ подсказки при наведении */
-        .wagon:hover .wagon-tooltip {
-            opacity: 1;
-            visibility: visible;
-        }
-
         /* ==================== АНИМАЦИИ ==================== */
         @@keyframes oilFlow {
-            0%
+            0% {
+                background-position: 0% 0%;
+            }
 
-        {
-            background-position: 0% 0%;
-        }
+            50% {
+                background-position: 100% 100%;
+            }
 
-        50% {
-            background-position: 100% 100%;
-        }
-
-        100% {
-            background-position: 0% 0%;
-        }
-
+            100% {
+                background-position: 0% 0%;
+            }
         }
 
         /* ==================== АДАПТИВНОСТЬ ==================== */
-        /* Большие экраны (2560px+) */
         @@media (min-width: 2560px) {
             .track-8 .wagon, .track-9 .wagon, .track-4 .wagon, .track-5 .wagon {
                 width: 4.5vw;
@@ -369,95 +355,76 @@
             }
         }
 
-        /* ========== Оптимизация для 24" FHD (1920x1080) ========== */
-        /* ========== Специальные стили ТОЛЬКО для 24" FHD ========== */
-        @@media screen and (max-width: 1920px),
-        screen and (max-height: 1080px) {
-            /* Общие стили вагонов */
-            .track-8 .wagon, .track-9 .wagon, .track-4 .wagon, .track-5 .wagon
-
-        {
-                min-width: 84px !important; /* Уменьшено для 22 вагонов */
+        @@media screen and (max-width: 1920px), screen and (max-height: 1080px) {
+            .track-8 .wagon, .track-9 .wagon, .track-4 .wagon, .track-5 .wagon {
+                min-width: 84px !important;
                 max-width: 84px !important;
-                height: 68px !important; /* Компактная высота */
-                font-size: 9px !important; /* Уменьшенный шрифт */
-                margin: 0 0.3px !important; /* Минимальные отступы */
+                height: 68px !important;
+                font-size: 9px !important;
+                margin: 0 0.3px !important;
                 overflow: visible;
-        }
+            }
 
-        /* Иконки */
-        .track-8 .wagon-icon,
-        .track-9 .wagon-icon,
-        .track-4 .wagon-icon,
-        .track-5 .wagon-icon {
-            width: 26px;
-            height: 26px;
-        }
+            .track-8 .wagon-icon,
+            .track-9 .wagon-icon,
+            .track-4 .wagon-icon,
+            .track-5 .wagon-icon {
+                width: 26px;
+                height: 26px;
+            }
 
-        /* Контейнеры */
-        .track-8 .wagons-container,
-        .track-9 .wagons-container {
-            display: flex;
-            flex-wrap: nowrap;
-            overflow-x: auto;
-            gap: 0;
-            padding: 5px 3px;
-            scrollbar-width: thin;
-        }
+            .track-8 .wagons-container,
+            .track-9 .wagons-container {
+                display: flex;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                gap: 0;
+                padding: 5px 3px;
+                scrollbar-width: thin;
+            }
 
-        .track-4 .wagons-container,
-        .track-5 .wagons-container {
-                grid-template-columns: repeat(12, 85px) !important; /* +1px для зазора */
+            .track-4 .wagons-container,
+            .track-5 .wagons-container {
+                grid-template-columns: repeat(12, 85px) !important;
                 gap: 1px !important;
                 padding: 5px !important;
+            }
+
+            .wagon-tooltip {
+                width: 250px;
+                font-size: 12px;
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.2s;
+                z-index: 1000;
+            }
+
+            .wagon:hover .wagon-tooltip {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .track-8 .wagon:nth-child(-n+3) .wagon-tooltip,
+            .track-9 .wagon:nth-child(-n+3) .wagon-tooltip {
+                left: 5px;
+                right: auto;
+                transform: none;
+            }
+
+            .track-8 .wagon:nth-last-child(-n+3) .wagon-tooltip,
+            .track-9 .wagon:nth-last-child(-n+3) .wagon-tooltip {
+                left: auto;
+                right: 5px;
+                transform: none;
+            }
         }
 
-        /* === Исправленные подсказки === */
-        .wagon-tooltip {
-            width: 250px;
-            font-size: 12px;
-            opacity: 0; /* Сначала скрыты */
-            visibility: hidden;
-            transition: opacity 0.2s; /* Плавное появление */
-            z-index: 1000;
-        }
-
-        .wagon:hover .wagon-tooltip {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        /* Позиционирование для крайних вагонов */
-        .track-8 .wagon:nth-child(-n+3) .wagon-tooltip,
-        .track-9 .wagon:nth-child(-n+3) .wagon-tooltip {
-            left: 5px;
-            right: auto;
-            transform: none;
-        }
-
-        .track-8 .wagon:nth-last-child(-n+3) .wagon-tooltip,
-        .track-9 .wagon:nth-last-child(-n+3) .wagon-tooltip {
-            left: auto;
-            right: 5px;
-            transform: none;
-        }
-
-        }
-
-
-        /* ========== Оптимизация для 24" FHD (1920x1080) ========== */
-        /* ========== Специальные стили ТОЛЬКО для 24" FHD ========== */
-
-
-
-        /* Небольшие экраны (1366px) */
         @@media (max-width: 1366px) {
             .track-8 .wagons-container, .track-9 .wagons-container {
                 grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
             }
         }
 
-        /* Очень большие экраны (4K) */
         @@media (min-width: 3840px) {
             .track-8 .wagon, .track-9 .wagon, .track-4 .wagon, .track-5 .wagon {
                 width: 3.5vw;
@@ -465,24 +432,23 @@
             }
         }
 
-        /* Мобильные устройства */
         @@media (max-width: 768px) {
-            .track-8 .wagon, .track-9 .wagon, .track-4 .wagon, .track-5 .wagon
+            .track-8 .wagon, .track-9 .wagon, .track-4 .wagon, .track-5 .wagon {
+                width: 18vw;
+                font-size: 8px;
+            }
 
-        {
-            width: 18vw;
-            font-size: 8px;
-        }
+            .track-status {
+                grid-template-columns: repeat(2, 1fr);
+            }
 
-        .track-8 .wagons-container,
-        .track-9 .wagons-container {
-            grid-template-columns: repeat(10, 1fr);
-        }
-
+            .track-8 .wagons-container,
+            .track-9 .wagons-container {
+                grid-template-columns: repeat(10, 1fr);
+            }
         }
 
         /* ==================== СПЕЦИАЛЬНЫЕ СТИЛИ ДЛЯ ТУПИКА 8 ==================== */
-        /* Позиционирование подсказок для последних вагонов */
         .track-8 .wagon:last-child .wagon-tooltip,
         .track-8 .wagon:nth-last-child(2) .wagon-tooltip,
         .track-8 .wagon:nth-last-child(3) .wagon-tooltip,
@@ -502,12 +468,14 @@
             @foreach (var track in Model.OrderBy(t => t.Number == 8 ? 0 : t.Number == 9 ? 1 : t.Number == 4 ? 2 : t.Number == 5 ? 3 : 4))
             {
                 <div class="track-card @(track.Number == 4 || track.Number == 5 ? "track-4" : (track.Number == 8 || track.Number == 9 ? "track-" + track.Number : ""))">
-                    <div class="track-title">
-                        <div class="track-number">Тупик @track.Number (@track.Wagons.Count вагонов)</div>
+                    <div class="track-header">
+                        <div class="track-title">
+                            <div class="track-number">Тупик @track.Number (@track.Wagons.Count вагонов)</div>
+                        </div>
                         <div class="track-status">
                             <div class="status-item">
                                 <span class="status-label">Постановка:</span>
-                                <span class="status-value">
+                                <span class="status-value @(string.IsNullOrEmpty(track.DeliveryTime) || track.DeliveryTime == "01.01.0001 0:00:00" ? "no-data" : "time-value")">
                                     @if (!string.IsNullOrEmpty(track.DeliveryTime) && track.DeliveryTime != "01.01.0001 0:00:00")
                                     {
                                         @DateTime.Parse(track.DeliveryTime).ToString("HH:mm")
@@ -520,7 +488,7 @@
                             </div>
                             <div class="status-item">
                                 <span class="status-label">Налив:</span>
-                                <span class="status-value">
+                                <span class="status-value @(string.IsNullOrEmpty(track.LoadingNotice) || track.LoadingNotice == "01.01.0001 0:00:00" ? "no-data" : "time-value")">
                                     @if (!string.IsNullOrEmpty(track.LoadingNotice) && track.LoadingNotice != "01.01.0001 0:00:00")
                                     {
                                         @DateTime.Parse(track.LoadingNotice, new System.Globalization.CultureInfo("ru-RU")).ToString("HH:mm")
@@ -533,26 +501,25 @@
                             </div>
                             <div class="status-item">
                                 <span class="status-label">Замеры:</span>
-                                <span class="status-value">
-                                        @DateTimeHelper.ParseAndFormatDateTime(track.LoadingEnd)
+                                <span class="status-value @(string.IsNullOrEmpty(track.LoadingEnd) || track.LoadingEnd == "01.01.0001 0:00:00" ? "no-data" : "time-value")">
+                                    @DateTimeHelper.ParseAndFormatDateTime(track.LoadingEnd)
                                 </span>
                             </div>
                             <div class="status-item">
                                 <span class="status-label">Уведомление:</span>
-                                <span class="status-value">
+                                <span class="status-value @(string.IsNullOrEmpty(track.SealingEnd) || track.SealingEnd == "01.01.0001 0:00:00" ? "no-data" : "time-value")">
                                     @DateTimeHelper.ParseAndFormatDateTime(track.SealingEnd)
                                 </span>
                             </div>
                             <div class="status-item">
                                 <span class="status-label">Памятка:</span>
-                                <span class="status-value">
+                                <span class="status-value @(string.IsNullOrEmpty(track.ReleasePermission) || track.ReleasePermission == "01.01.0001 0:00:00" ? "no-data" : "time-value")">
                                     @DateTimeHelper.ParseAndFormatDateTime(track.ReleasePermission)
                                 </span>
                             </div>
-
                             <div class="status-item">
                                 <span class="status-label">Снятие:</span>
-                                <span class="status-value">
+                                <span class="status-value @(string.IsNullOrEmpty(track.WagonRemoval) || track.WagonRemoval == "01.01.0001 0:00:00" ? "no-data" : "time-value")">
                                     @DateTimeHelper.ParseAndFormatDateTime(track.WagonRemoval)
                                 </span>
                             </div>
@@ -607,7 +574,6 @@
     </div>
 
     <script>
-        if (typeof jQuery !== 'undefined') {
         $(document).ready(function() {
             // Синхронизация позиций вагонов
             var track9Wagons = $('.track-9 .wagons-container .wagon');
@@ -690,7 +656,6 @@
                 adjustTrack8Tooltips();
             });
         });
-        }
     </script>
 </body>
 </html>
