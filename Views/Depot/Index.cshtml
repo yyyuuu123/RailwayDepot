@@ -20,8 +20,8 @@
         }
 
         .container {
-            margin-left: 1px;
-            padding: 15px;
+/*             margin-left: 1px;
+            padding: 15px; */
             width: 100%;
             max-width: none;
         }
@@ -462,7 +462,7 @@
 </head>
 <body>
     <div class="container">
-        <h1 class="text-center mb-3">Мониторинг налива</h1>
+        @* <h1 class="text-center mb-3">Мониторинг налива</h1> *@
 
         <div class="tracks-container">
             @foreach (var track in Model.OrderBy(t => t.Number == 8 ? 0 : t.Number == 9 ? 1 : t.Number == 4 ? 2 : t.Number == 5 ? 3 : 4))
