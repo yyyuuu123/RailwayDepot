@@ -249,15 +249,15 @@
         /* ==================== ПОДСКАЗКИ ==================== */
         .wagon-tooltip {
             position: absolute;
-            bottom: calc(100% + 10px);
+            bottom: calc(100% + 5px); /* Уменьшил отступ */
             left: 50%;
             transform: translateX(-50%);
-            width: 280px;
-            max-width: 280px;
+            width: 310px;
+            max-width: 320px;
             background-color: #fff;
             border: 1px solid #ddd;
             border-radius: 6px;
-            padding: 12px;
+            padding: 8px; /* Уменьшил padding */
             box-shadow: 0 3px 10px rgba(0,0,0,0.15);
             z-index: 1000;
             opacity: 0;
@@ -266,6 +266,17 @@
             pointer-events: none;
             font-size: 12px;
         }
+
+
+        .track-8 {
+            overflow: visible !important;
+            position: relative;
+        }
+
+            .track-8 .wagons-container {
+                min-height: 120px; /* Гарантирует место для tooltip */
+                padding-top: 30px; /* Добавляет пространство сверху */
+            }
 
         .wagon:hover .wagon-tooltip {
             opacity: 1;
