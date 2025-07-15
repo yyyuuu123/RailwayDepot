@@ -36,7 +36,7 @@ public class DepotApiService
             var request = new HttpRequestMessage(HttpMethod.Get, "");
 
             // Добавляем Basic Auth заголовок
-            var authValue = Convert.ToBase64String(Encoding.UTF8.GetBytes($"{_username}:{_password}"));
+            string authValue = Convert.ToBase64String(Encoding.UTF8.GetBytes($"{_username}:{_password}"));
             request.Headers.Authorization = new AuthenticationHeaderValue("Basic", authValue);
 
             // Добавляем Accept заголовок
@@ -48,13 +48,13 @@ public class DepotApiService
             // Проверяем ответ
             if (!response.IsSuccessStatusCode)
             {
-                var errorContent = await response.Content.ReadAsStringAsync();
+                string errorContent = await response.Content.ReadAsStringAsync();
                 _logger.LogError($"Ошибка API: {response.StatusCode}. Контент: {errorContent}");
                 throw new HttpRequestException($"API Error: {response.StatusCode} - {errorContent}");
             }
 
             // Десериализуем ответ
-            var content = await response.Content.ReadAsStringAsync();
+            string? content = await response.Content.ReadAsStringAsync();
             var options = new JsonSerializerOptions
             {
                 PropertyNameCaseInsensitive = true
@@ -81,7 +81,7 @@ public class DepotApiService
                     Wagons = new List<WagonViewModel>()
                 };
 
-                foreach (var wagon in loadingDate.Wagons)
+                foreach (Wagon wagon in loadingDate.Wagons)
                 {
                     track.Wagons.Add(new WagonViewModel
                     {
