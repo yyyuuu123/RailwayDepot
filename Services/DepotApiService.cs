@@ -1,4 +1,5 @@
-﻿using RailwayDepot.Data;
+﻿using RailwayDepot.ApiDtos;
+using RailwayDepot.Data;
 using RailwayDepot.Models;
 using RailwayDepot.ViewModels;
 using System;
@@ -28,7 +29,7 @@ public class DepotApiService
         _httpClient.Timeout = TimeSpan.FromSeconds(120);
     }
 
-    public async Task<List<Track>> GetRealTracksAsync()
+    public async Task<List<TrackViewModel>> GetRealTracksAsync()
     {
         try
         {
@@ -60,46 +61,43 @@ public class DepotApiService
                 PropertyNameCaseInsensitive = true
             };
 
-            var apiResponse = JsonSerializer.Deserialize<ApiResponse>(content, options);
+            var apiResponse = JsonSerializer.Deserialize<ApiResponseDto>(content, options);
 
             // Преобразуем в модель Track
-            var tracks = new List<Track>();
-            foreach (var loadingDate in apiResponse.LoadingDates)
+            var tracks = new List<TrackViewModel>();
+
+            foreach (var ld in apiResponse.LoadingDates)
             {
-                var track = new Track
+                var trackVm = new TrackViewModel
                 {
-                    Number = loadingDate.Track,
-                    OperationStatus = loadingDate.OperationStatus,
-                    DeliveryTime = loadingDate.DeliveryTime,
-                    InspectionEnd = loadingDate.InspectionEnd,
-                    LoadingNotice = loadingDate.LoadingNotice,
-                    LoadingEnd = loadingDate.LoadingEnd,
-                    SealingEnd = loadingDate.SealingEnd,
-                    ReleasePermission = loadingDate.ReleasePermission,
-                    OperationCompletion = loadingDate.OperationCompletion,
-                    WagonRemoval = loadingDate.WagonRemoval,
-                    Wagons = new List<WagonViewModel>()
+                    Number = ld.Track,
+                    OperationStatus = ld.OperationStatus,
+                    DeliveryTime = ld.DeliveryTime,
+                    InspectionEnd = ld.InspectionEnd,
+                    LoadingNotice = ld.LoadingNotice,
+                    LoadingEnd = ld.LoadingEnd,
+                    SealingEnd = ld.SealingEnd,
+                    ReleasePermission = ld.ReleasePermission,
+                    OperationCompletion = ld.OperationCompletion,
+                    WagonRemoval = ld.WagonRemoval,
+                    Wagons = (ld.Wagons ?? new List<WagonDto>()).Select(w => new WagonViewModel
+                    {
+                        Number = w.Wagon.ToString(),
+                        Product = w.ProductShortName ?? w.Product,
+                        ProductFullName = w.Product,
+                        Status = ld.OperationStatus,
+                        Notes = w.RHNumber,
+                        FromUnder = w.FromUnder,
+                        DeliveryTime = w.WagonDelivery,
+                        LineNumber = w.LineNumber,
+                        Category = w.WagonCategory,
+                        LoadCapacity = w.LoadCapacity,
+                        Model = w.Model,
+                        RHNumber = w.RHNumber
+                    }).ToList()
                 };
 
-                foreach (Wagon wagon in loadingDate.Wagons)
-                {
-                    track.Wagons.Add(new WagonViewModel
-                    {
-                        Number = wagon.Number.ToString(), // Теперь используем corrected property
-                        Product = wagon.ProductShortName,
-                        Status = loadingDate.OperationStatus,
-                        Notes = wagon.RHNumber,
-                        FromUnder = wagon.FromUnder,
-                        ProductFullName = wagon.Product,
-                        DeliveryTime = wagon.DeliveryTime, // Исправленное имя свойства
-                        LineNumber = wagon.LineNumber,
-                        Category = wagon.WagonCategory,
-                        LoadCapacity = wagon.LoadСapacity,
-                        Model = wagon.Model
-                    });
-                }
-
-                tracks.Add(track);
+                tracks.Add(trackVm);
             }
 
             return tracks;

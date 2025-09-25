@@ -14,5 +14,6 @@
         public string Category { get; set; }
         public double LoadCapacity { get; set; }
         public string Model { get; set; }
+        public string RHNumber { get; set; }
     }
 }

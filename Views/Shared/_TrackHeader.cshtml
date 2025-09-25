@@ -1,0 +1,79 @@
+﻿@using RailwayDepot.Helpers
+@model (RailwayDepot.ViewModels.TrackViewModel track, string lastField)
+
+@{
+    var t = Model.track;
+    bool compact = t.Number is 4 or 5;          // компактный вид только для 4 и 5
+    bool Has(string s) => TrackUiHelper.HasValue(s);
+
+    var dl = DateTimeHelper.ParseAndFormatDateTime(t.DeliveryTime);
+    var inl = DateTimeHelper.ParseAndFormatDateTime(t.InspectionEnd);
+    var ml = DateTimeHelper.ParseAndFormatDateTime(t.LoadingEnd);
+    var nl = DateTimeHelper.ParseAndFormatDateTime(t.LoadingNotice);
+    var sl = DateTimeHelper.ParseAndFormatDateTime(t.SealingEnd);
+    var wr = DateTimeHelper.ParseAndFormatDateTime(t.WagonRemoval);
+}
+
+<div class="track-header">
+    <div class="track-top">
+        <div class="track-title-left">
+            <h3>Тупик @t.Number</h3>
+            <div class="badge">@t.Wagons.Count вагонов</div>
+        </div>
+
+        @if (compact)
+        {
+            <!-- ========== КОМПАКТНЫЙ ВИД (4 и 5) ========== -->
+            <ol class="status-bar-inline">
+                <li class="status-item @(Has(dl)  ? "ok" : "waiting") @(Model.lastField=="DeliveryTime"  ? "last-filled" : "")"
+                    data-label="Постановка">
+                    <span>@(Has(dl) ? dl : "⏳")</span>
+                </li>
+                <li class="status-item @(Has(inl) ? "ok" : "waiting") @(Model.lastField=="InspectionEnd" ? "last-filled" : "")"
+                    data-label="Налив">
+                    <span>@(Has(inl) ? inl : "⏳")</span>
+                </li>
+                <li class="status-item @(Has(ml)  ? "ok" : "waiting") @(Model.lastField=="LoadingEnd"   ? "last-filled" : "")"
+                    data-label="Замеры">
+                    <span>@(Has(ml) ? ml : "⏳")</span>
+                </li>
+                <li class="status-item @(Has(nl)  ? "ok" : "waiting") @(Model.lastField=="LoadingNotice"? "last-filled" : "")"
+                    data-label="Уведомление">
+                    <span>@(Has(nl) ? nl : "⏳")</span>
+                </li>
+                <li class="status-item @(Has(sl)  ? "ok" : "waiting") @(Model.lastField=="SealingEnd"   ? "last-filled" : "")"
+                    data-label="Памятка">
+                    <span>@(Has(sl) ? sl : "⏳")</span>
+                </li>
+                <li class="status-item @(Has(wr)  ? "ok" : "waiting") @(Model.lastField=="WagonRemoval" ? "last-filled" : "")"
+                    data-label="Снятие">
+                    <span>@(Has(wr) ? wr : "⏳")</span>
+                </li>
+            </ol>
+        }
+        else
+        {
+            <!-- ========== ОБЫЧНЫЙ ВИД (остальные) ========== -->
+            <ol class="status-bar-inline">
+                <li class="status-item @(Has(dl)  ? "ok" : "waiting") @(Model.lastField=="DeliveryTime"  ? "last-filled" : "")">
+                    📍 Постановка: @(Has(dl) ? dl : "⏳ Ожидаем данные")
+                </li>
+                <li class="status-item @(Has(inl) ? "ok" : "waiting") @(Model.lastField=="InspectionEnd" ? "last-filled" : "")">
+                    ⛽ Налив: @(Has(inl) ? inl : "⏳ Ожидаем данные")
+                </li>
+                <li class="status-item @(Has(ml)  ? "ok" : "waiting") @(Model.lastField=="LoadingEnd"   ? "last-filled" : "")">
+                    ⏱ Замеры: @(Has(ml) ? ml : "⏳ Ожидаем данные")
+                </li>
+                <li class="status-item @(Has(nl)  ? "ok" : "waiting") @(Model.lastField=="LoadingNotice"? "last-filled" : "")">
+                    🔔 Уведомление: @(Has(nl) ? nl : "⏳ Ожидаем данные")
+                </li>
+                <li class="status-item @(Has(sl)  ? "ok" : "waiting") @(Model.lastField=="SealingEnd"   ? "last-filled" : "")">
+                    📑 Памятка: @(Has(sl) ? sl : "⏳ Ожидаем данные")
+                </li>
+                <li class="status-item @(Has(wr)  ? "ok" : "waiting") @(Model.lastField=="WagonRemoval" ? "last-filled" : "")">
+                    🚛 Снятие: @(Has(wr) ? wr : "⏳ Ожидаем данные")
+                </li>
+            </ol>
+        }
+    </div>
+</div>

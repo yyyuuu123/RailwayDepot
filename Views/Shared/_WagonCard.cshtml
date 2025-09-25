@@ -1,0 +1,24 @@
+﻿@model RailwayDepot.ViewModels.WagonViewModel
+
+<div class="wagon-wrapper">
+    <div class="wagon @(string.IsNullOrEmpty(Model.RHNumber) ? "healthy" : "damaged")"
+         data-number="@Model.Number"
+         data-product="@Model.Product"
+         data-productfull="@Model.ProductFullName"
+         data-fromunder="@Model.FromUnder"
+         data-model="@Model.Model"
+         data-loadcapacity="@Model.LoadCapacity"
+         data-rh="@Model.RHNumber">
+        <div class="wagon-fuel">@Model.Product</div>
+        <picture class="wagon-img">
+            <img src="~/images/tank_nnk_1.png" asp-append-version="true"
+                 role="presentation" alt="Цистерна" width="80" height="50">
+        </picture>
+        <div class="wagon-number">@Model.Number</div>
+        <div class="wagon-category">@Model.Category</div>
+        @if (!string.IsNullOrEmpty(Model.RHNumber))
+        {
+            <div class="wagon-fault">Неисправность: @Model.RHNumber</div>
+        }
+    </div>
+</div>
