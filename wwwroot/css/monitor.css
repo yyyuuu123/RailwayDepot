@@ -1,4 +1,4 @@
-﻿/* ---------- CSS-переменные ---------- */
+﻿/* ========== CSS-ПЕРЕМЕННЫЕ ========== */
 :root {
     --bg: #f3f4f6;
     --card: #fff;
@@ -12,6 +12,7 @@
     --gold: #ffd700;
     --gold-light: #fff8dc;
     --gold-dark: #b8860b;
+    --wagon-width: 80px; /* по умолчанию */
 }
 
 [data-theme="dark"] {
@@ -25,17 +26,17 @@
     --warn: #f44336;
 }
 
-/* ---------- база ---------- */
+/* ========== БАЗА ========== */
 body {
     margin: 0;
     font-family: Inter,"Segoe UI",Arial,sans-serif;
     background: var(--bg);
     color: var(--ink);
     overflow-y: scroll;
-    transition: background .3s,color .3s
+    transition: background .3s,color .3s;
 }
 
-/* ---------- переключатель темы ---------- */
+/* ========== ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ ========== */
 .theme-toggle {
     position: fixed;
     top: 20px;
@@ -53,67 +54,69 @@ body {
     align-items: center;
     justify-content: center;
     font-size: 20px;
-    transition: background .3s
+    transition: background .3s;
 }
 
     .theme-toggle:hover {
-        background: #4e3691
+        background: #4e3691;
     }
 
-/* ---------- контейнер и карточки ---------- */
+/* ========== КОНТЕЙНЕР / КАРТОЧКИ ========== */
 .container {
     width: 100%;
     max-width: 100%;
     margin: 0;
-    display: flex;
+    опен display: flex;
     flex-direction: column;
-    gap: 18px
+    gap: 18px;
 }
 
-.track-card, .track-row {
+.track-card,
+.track-row {
     background: var(--card);
     border-radius: 12px;
     border: 1px solid var(--border);
     box-shadow: 0 6px 18px rgba(0,0,0,.06);
     opacity: 0;
     transform: translateY(30px);
-    animation: fadeInUp .8s forwards
+    animation: fadeInUp .8s forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .track-row {
     display: flex;
-    gap: 16px
+    gap: 16px;
 }
 
     .track-row.half-row {
         flex: 0 0 50%;
-        max-width: 50%
+        max-width: 50%;
     }
-    /* одна строка, но не 100 % контейнера */
+
     .track-row.single-line {
         display: inline-flex;
-        flex: 0 0 auto; /* занимает ровно столько, сколько нужно содержимому */
-        max-width: none;
+        flex: 0 0 auto;
         width: auto;
-        display: flex;
+        max-width: none;
     }
 
         .track-row.single-line .track-card {
-            width: auto; /* карточка тоже не «растягивается» */
-            min-width: 0; /* разрешаем сжиматься ниже intrinsic-width */
+            width: auto;
+            min-width: 0;
+            padding: 6px 10px;
         }
-@keyframes fadeInUp {
-    to {
-        opacity: 1;
-        transform: translateY(0)
-    }
-}
 
-/* ---------- заголовок ---------- */
+/* ========== ШАПКА (общая) ========== */
 .track-header {
     padding: 12px 16px;
     border-bottom: 1px solid var(--border);
-    background: linear-gradient(180deg,rgba(98,71,166,.05),transparent)
+    background: linear-gradient(180deg,rgba(98,71,166,.05),transparent);
 }
 
 .track-top {
@@ -121,21 +124,21 @@ body {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px
+    gap: 12px;
 }
 
 .track-title-left {
     display: flex;
     align-items: center;
-    gap: 12px
+    gap: 12px;
 }
 
     .track-title-left h3 {
         font-size: 28px;
-        font-weight: 900
+        font-weight: 900;
     }
 
-/* ---------- бейдж и статы ---------- */
+/* ========== БЕЙДЖ / СТАТУС-БЛОКИ ========== */
 .badge {
     padding: 8px 16px;
     border-radius: 999px;
@@ -143,7 +146,7 @@ body {
     background: linear-gradient(180deg,rgba(98,71,166,.08),rgba(98,71,166,.02));
     color: var(--accent);
     font-weight: 700;
-    font-size: 20px
+    font-size: 20px;
 }
 
 .status-bar-inline {
@@ -152,7 +155,7 @@ body {
     gap: 12px;
     list-style: none;
     margin: 0;
-    padding: 0
+    padding: 0;
 }
 
 .status-item {
@@ -163,7 +166,7 @@ body {
     border-radius: 8px;
     border: 1px solid var(--border);
     font-size: 18px;
-    font-weight: 600
+    font-weight: 600;
 }
 
     .status-item.ok {
@@ -171,7 +174,7 @@ body {
         color: #fff;
         border-color: transparent;
         box-shadow: 0 3px 8px rgba(44,160,108,.4);
-        animation: glowPulse 2s ease-in-out infinite alternate
+        animation: glowPulse 2s ease-in-out infinite alternate;
     }
 
     .status-item.waiting {
@@ -180,7 +183,7 @@ body {
         background-size: 200% 100%;
         animation: shimmer 2s infinite;
         border-style: dashed;
-        font-weight: 500
+        font-weight: 500;
     }
 
     .status-item.last-filled {
@@ -190,49 +193,49 @@ body {
         color: #8b4513;
         font-weight: 700;
         animation: catFurShimmer 3s ease-in-out infinite;
-        box-shadow: 0 0 20px var(--gold-shadow)
+        box-shadow: 0 0 20px var(--gold-shadow);
     }
 
 @keyframes glowPulse {
     from {
-        box-shadow: 0 3px 8px rgba(44,160,108,.4)
+        box-shadow: 0 3px 8px rgba(44,160,108,.4);
     }
 
     to {
-        box-shadow: 0 3px 12px rgba(44,160,108,.6),0 0 20px rgba(44,160,108,.2)
+        box-shadow: 0 3px 12px rgba(44,160,108,.6),0 0 20px rgba(44,160,108,.2);
     }
 }
 
 @keyframes shimmer {
     0% {
-        background-position: -200% 0
+        background-position: -200% 0;
     }
 
     100% {
-        background-position: 200% 0
+        background-position: 200% 0;
     }
 }
 
 @keyframes catFurShimmer {
     0%,100% {
         background-position: 0% 50%;
-        box-shadow: 0 0 15px rgba(255,215,0,.5)
+        box-shadow: 0 0 15px rgba(255,215,0,.5);
     }
 
     50% {
         background-position: 100% 50%;
-        box-shadow: 0 0 30px rgba(255,215,0,.8)
+        box-shadow: 0 0 30px rgba(255,215,0,.8);
     }
 }
 
-/* ---------- вагоны ---------- */
+/* ========== ВАГОНЫ ========== */
 .wagons-container {
     padding: 14px;
     display: grid;
     gap: var(--gap);
     grid-template-columns: repeat(var(--cols),minmax(64px,1fr));
     align-items: stretch;
-    justify-items: center
+    justify-items: center;
 }
 
 .wagon-wrapper {
@@ -240,16 +243,16 @@ body {
     min-height: 90px;
     display: flex;
     align-items: center;
-    justify-content: center
+    justify-content: center;
 }
 
 .wagon {
     background: var(--card);
     border-radius: 8px;
     border: 1px solid var(--border);
-    min-height: 90px;
+    min-height: var(--wagon-width,90px);
     width: 100%;
-    max-width: 120px;
+    max-width: var(--wagon-width,120px);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -257,25 +260,25 @@ body {
     padding: 8px;
     transition: all .3s;
     cursor: pointer;
-    position: relative
+    position: relative;
 }
 
     .wagon:hover {
         transform: scale(1.08);
         box-shadow: 0 0 20px var(--accent);
         border-color: var(--accent);
-        z-index: 5
+        z-index: 5;
     }
 
     .wagon.damaged {
         border: 2px solid var(--warn);
         box-shadow: 0 0 16px rgba(198,40,40,.7);
-        animation: damagedPulse 1.5s infinite alternate
+        animation: damagedPulse 1.5s infinite alternate;
     }
 
 .wagon-number {
     margin-top: 8px;
-    font-size: 20px
+    font-size: 20px;
 }
 
 .wagon-fault {
@@ -283,34 +286,34 @@ body {
     font-size: 12px;
     font-weight: 600;
     color: var(--warn);
-    text-align: center
+    text-align: center;
 }
 
 .wagon-img img {
-    width: clamp(50px,5.5vw,120px);
+    width: clamp(50px,5.5vw,var(--wagon-width));
     height: auto;
     display: block;
     margin: 0 auto;
-    transition: inherit
+    transition: inherit;
 }
 
 .wagon:hover .wagon-img img {
-    transform: scale(1.08)
+    transform: scale(1.08);
 }
 
 @keyframes damagedPulse {
     from {
         box-shadow: 0 0 10px rgba(198,40,40,.6);
-        transform: scale(1)
+        transform: scale(1);
     }
 
     to {
         box-shadow: 0 0 20px rgba(244,67,54,.9);
-        transform: scale(1.05)
+        transform: scale(1.05);
     }
 }
 
-/* ---------- тултип ---------- */
+/* ========== ТУЛТИП ========== */
 .tooltip {
     position: fixed;
     z-index: 9999;
@@ -330,10 +333,9 @@ body {
     line-height: 1.7;
     color: #1a202c;
     word-break: break-word;
-    animation: tooltipFloat 3s ease-in-out infinite
+    animation: tooltipFloat 3s ease-in-out infinite;
 }
 
-    /* общая стрелка */
     .tooltip::after {
         content: '';
         position: absolute;
@@ -346,20 +348,18 @@ body {
         filter: drop-shadow(0 3px 6px rgba(0,0,0,.1));
     }
 
-    /* стрелка ВНИЗ (тултип сверху вагона) */
     .tooltip.arrow-down::after {
         top: 100%;
         border-top: 12px solid rgba(255,255,255,.95);
     }
 
+    .tooltip.arrow-up::after {
+        bottom: 100%;
+        border-bottom: 12px solid rgba(255,255,255,.95);
+    }
+
 [data-theme="dark"] .tooltip.arrow-down::after {
     border-top-color: rgba(42,42,42,.95);
-}
-
-/* стрелка ВВЕРХ (тултип снизу вагона) */
-.tooltip.arrow-up::after {
-    bottom: 100%;
-    border-bottom: 12px solid rgba(255,255,255,.95);
 }
 
 [data-theme="dark"] .tooltip.arrow-up::after {
@@ -369,269 +369,278 @@ body {
 .tooltip.show {
     opacity: 1;
     visibility: visible;
-    transform: translateY(0) scale(1)
+    transform: translateY(0) scale(1);
 }
 
 @keyframes tooltipFloat {
     0%,100% {
-        transform: translateY(0) scale(1) rotate(0deg)
+        transform: translateY(0) scale(1) rotate(0deg);
     }
 
     50% {
-        transform: translateY(-3px) scale(1) rotate(.5deg)
+        transform: translateY(-3px) scale(1) rotate(.5deg);
     }
 }
 
-/* ---------- таблица топлива ---------- */
+/* ========== ТАБЛИЦА ТОПЛИВА ========== */
 .fuel-table-container {
     margin: 20px 0;
     padding: 20px;
     background: var(--card);
     border-radius: 12px;
     border: 1px solid var(--border);
-    box-shadow: 0 6px 18px rgba(0,0,0,.06)
+    box-shadow: 0 6px 18px rgba(0,0,0,.06);
 }
 
 .fuel-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 14px
+    font-size: 14px;
 }
 
     .fuel-table th, .fuel-table td {
         padding: 12px 8px;
         text-align: center;
-        border: 1px solid var(--border)
+        border: 1px solid var(--border);
     }
 
     .fuel-table th {
         background: linear-gradient(180deg,rgba(98,71,166,.1),rgba(98,71,166,.05));
         font-weight: 700;
-        color: var(--accent)
+        color: var(--accent);
     }
 
     .fuel-table td.fuel-label {
         background: linear-gradient(90deg,rgba(255,215,0,.1),rgba(255,215,0,.05));
         font-weight: 600;
-        color: var(--gold-dark)
+        color: var(--gold-dark);
     }
 
-/* ---------- адаптив ---------- */
-@media (max-width:768px) {
+/* ========== АДАПТИВ ========== */
+@media (max-width: 768px) {
     .track-row.half-row {
         flex: 1 1 100%;
-        max-width: 100%
+        max-width: 100%;
     }
 
     .wagons-container {
         grid-template-columns: repeat(auto-fit,minmax(60px,1fr));
         gap: 2px;
-        padding: 8px
+        padding: 8px;
     }
 
     .track-title-left h3 {
-        font-size: 20px
+        font-size: 20px;
     }
 
     .badge {
         font-size: 16px;
-        padding: 6px 12px
+        padding: 6px 12px;
     }
 
     .status-item {
         font-size: 14px;
-        padding: 8px 12px
+        padding: 8px 12px;
     }
 
     .tooltip {
         font-size: 14px;
         padding: 18px 20px;
-        max-width: 90vw
+        max-width: 90vw;
     }
 
     .fuel-table {
-        font-size: 12px
+        font-size: 12px;
     }
 
         .fuel-table th, .fuel-table td {
-            padding: 8px 4px
+            padding: 8px 4px;
         }
 }
 
-/* «шапка» с названием операции */
-/* forced compact view */
-.track-row.single-line {
-    flex: 0 0 auto;
-    width: auto;
-    max-width: none;
+/* ========== СПЕЦ-РЕЖИМЫ ТУПИКОВ ========== */
+/* 4 и 5: встроенная рамка + размер как 8-9 */
+.track-row.single-line .status-item {
+    position: relative;
+    padding: 0 12px 8px;
+    font-size: 18px;
+    line-height: 1.4;
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    overflow: visible;
+    min-width: 80px;
 }
 
-    /* ========== «Рамка продолжается через текст» для 4 и 5 ========== */
-    .track-row.single-line .status-item {
-        position: relative;
-        padding: 0 6px 4px;
+    .track-row.single-line .status-item::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 50%;
+        top: -13px;
+        transform: translateX(-50%);
+        height: 26px;
+        padding: 0 12px;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 26px;
+        color: var(--ink);
+        background: var(--card);
+        border: 2px solid var(--border);
+        border-radius: 4px;
+        white-space: nowrap;
+        z-index: 1;
+    }
+
+    .track-row.single-line .status-item::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 1px;
+        background: var(--border);
+    }
+
+    .track-row.single-line .status-item.ok::after {
+        background: var(--ok);
+    }
+
+    .track-row.single-line .status-item.waiting::after {
+        background: var(--muted);
+    }
+
+    .track-row.single-line .status-item.last-filled::after {
+        background: var(--gold-dark);
+    }
+
+    .track-row.single-line .status-item > span {
+        display: block;
+        margin-top: 16px;
+        text-align: center;
+        font-size: 18px;
+    }
+
+/* ширина вагона по тупику */
+.track-row.t4, .track-row.t5 {
+    --wagon-width: 100px;
+}
+
+.track-row.t8, .track-row.t9 {
+    --wagon-width: 100px;
+}
+
+    /* компактная шапка 4,5,8,9 */
+    .track-row.t8 .track-header,
+    .track-row.t9 .track-header,
+    .track-row.single-line.t4 .track-header,
+    .track-row.single-line.t5 .track-header {
+        padding: 2px 8px;
+        gap: 4px;
+        min-height: 0;
+    }
+
+    .track-row.t8 .track-title-left h3,
+    .track-row.t9 .track-title-left h3,
+    .track-row.single-line.t4 .track-title-left h3,
+    .track-row.single-line.t5 .track-title-left h3 {
+        font-size: 20px;
+        line-height: 1;
+    }
+
+    .track-row.t8 .badge,
+    .track-row.t9 .badge,
+    .track-row.single-line.t4 .badge,
+    .track-row.single-line.t5 .badge {
+        padding: 4px 8px;
+        font-size: 14px;
+    }
+
+    .track-row.t8 .status-item,
+    .track-row.t9 .status-item,
+    .track-row.single-line.t4 .status-item,
+    .track-row.single-line.t5 .status-item {
+        padding: 4px 8px;
         font-size: 15px;
         line-height: 1.2;
-        border: 1px solid var(--border); /* полная рамка */
-        border-top: none; /* верх сделаем сами */
-        border-radius: 0 0 6px 6px;
-        overflow: visible;
-        min-width: 54px;
     }
 
-        /* центральная «вставка» с текстом */
-        .track-row.single-line .status-item::before {
-            content: attr(data-label);
-            position: absolute;
-            left: 50%;
-            top: -8px; /* на половину выходит за край */
-            transform: translateX(-50%);
-            height: 16px;
-            padding: 0 6px;
-            font-size: 11px;
-            font-weight: 700;
-            line-height: 16px;
-            color: var(--ink);
-            background: var(--bg); /* закрывает фон, создаёт «разрыв» */
-            white-space: nowrap;
-            z-index: 1;
-        }
-
-        /* левая часть верхней рамки (до текста) */
-        .track-row.single-line .status-item::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            right: 0;
-            top: 0;
-            height: 1px;
-            background: var(--border); /* «линия» рамки */
-        }
-
-        /* цвета линий по типу операции */
-        .track-row.single-line .status-item.ok::after {
-            background: var(--ok);
-        }
-
-        .track-row.single-line .status-item.waiting::after {
-            background: var(--muted);
-        }
-
-        .track-row.single-line .status-item.last-filled::after {
-            background: var(--gold-dark);
-        }
-
-        /* время под «вставкой» */
-        .track-row.single-line .status-item > span {
-            display: block;
-            margin-top: 8px;
-            text-align: center;
-        }
-
-    /* ===== 4 и 5: делаем размер «как 8-9» ===== */
-    .track-row.single-line .status-item {
-        /* убираем тугие отступы и мелкий шрифт */
-        padding: 0 12px 8px; /* слева-справа как у обычных */
-        font-size: 18px; /* тот же, что и у 8-9 */
-        line-height: 1.4;
-        min-width: 80px; /* шире, чем 54px */
-    }
-
-        /* «шапка» в рамке */
-        .track-row.single-line .status-item::before {
-            top: -10px; /* чуть выше, чтобы совпала с толщиной рамки */
-            height: 20px; /* выше */
-            padding: 0 10px;
-            font-size: 13px; /* читаемо */
-            line-height: 20px;
-            background: var(--card); /* цвет фона карточки (а не страницы) – иначе будет «дыра» */
-            color: var(--accent);
-            border: 1px solid var(--border); /* обводим текст, чтобы он «встроился» в линию */
-            border-radius: 4px;
-        }
-
-        /* верхняя линия-рамки (псевдо-полоса) */
-        .track-row.single-line .status-item::after {
-            height: 1px;
-            top: 0;
-        }
-
-        /* отступ для времени – под «шапкой» */
-        .track-row.single-line .status-item > span {
-            margin-top: 12px; /* = высота шапки + 2px воздуха */
-            font-size: 18px; /* то же, что и у 8-9 */
-        }
-
-        /* ===== 4 и 5: большие надписи + узкая карточка ===== */
-
-        /* размер шрифта надписи в рамке = как у 8-9 */
-        .track-row.single-line .status-item::before {
-            font-size: 18px; /* было 13 px */
-            padding: 0 12px;
-            height: 26px;
-            line-height: 26px;
-            top: -13px; /* центруем по толщине рамки */
-            border-width: 2px; /* чуть толще, чтобы вписаться в 1 px рамку */
-        }
-
-/* уменьшаем саму карточку (ширину) */
-.track-row.single-line {
-    display: inline-flex; /* ← ключевое */
-    width: auto;
-    max-width: none;
-    flex: 0 0 auto;
-}
-
-    .track-row.single-line .track-card {
-        width: auto;
-        min-width: 0;
-        padding: 6px 10px; /* меньше внутренних полей */
-    }
-
-    /* вагоны = размер 8-9 (80 px) */
-    .track-row.single-line .wagons-container {
-        grid-template-columns: repeat(var(--cols), minmax(80px, 1fr));
-        gap: 4px;
-        padding: 8px 6px;
-    }
-
-    .track-row.single-line .wagon {
-        max-width: 80px; /* было 120 px */
-        min-height: 80px;
-        padding: 6px;
-    }
-
-    .track-row.single-line .wagon-img img {
-        width: clamp(50px, 6vw, 80px);
-    }
-
-    /* отступ под «шапкой» */
-    .track-row.single-line .status-item > span {
-        margin-top: 16px; /* = высота шапки + 2 px */
-        font-size: 18px; /* то же, что и у 8-9 */
-    }
-
-/* обёртка = по ширине содержимого */
+/* обёртка 4/5 – по ширине содержимого */
 .inline-wrapper {
-    display: inline-block; /* ключевое */
+    display: inline-block;
     width: auto;
     max-width: 100%;
 }
-/* ===== ширина вагона по тупику ===== */
-.track-row.t4,
-.track-row.t5 {
-    --wagon-width: 100px;
-}
-/* 4 и 5 – шире */
 
-.track-row.t8,
-.track-row.t9 {
-    --wagon-width: 100px;
-}
-/* 8 и 9 – уже */
+/* ========== Full HD 24″ – без горизонтальной прокрутки ========== */
+@media (max-width: 1920px) and (max-height: 1080px) {
+    :root {
+        --wagon-width: 72px;
+    }
 
-/* общий размер вагона – берём переменную */
-.wagon {
-    max-width: var(--wagon-width, 80px);
-    min-height: var(--wagon-width, 80px);
+    .track-header {
+        padding: 2px 6px;
+        gap: 4px;
+    }
+
+    .track-title-left h3 {
+        font-size: 20px;
+    }
+
+    .badge {
+        padding: 3px 8px;
+        font-size: 14px;
+    }
+
+    .status-item {
+        padding: 4px 8px;
+        font-size: 14px;
+    }
+
+    .wagon {
+        max-width: var(--wagon-width,72px);
+        min-height: var(--wagon-width,72px);
+    }
+
+    .wagons-container {
+        gap: 2px;
+        padding: 6px 4px;
+        grid-template-columns: repeat(var(--cols),minmax(64px,1fr));
+    }
+}
+
+/* ===== 50″ Full-HD @ 100 % зум – уменьшаем подписи ===== */
+@media (max-width: 1920px) and (max-height: 1080px) and (min-resolution: 96dpi) {
+    /* уменьшаем сам вагон и расстояние */
+    :root {
+        --wagon-width: 66px;
+    }
+    /* было 72px → 66px */
+
+    .wagons-container {
+        gap: 1px; /* минимальный зазор */
+        padding: 4px 2px; /* убираем «воздух» */
+        grid-template-columns: repeat(var(--cols), minmax(60px, 1fr));
+    }
+
+    /* подписи внутри вагона */
+    .wagon-number {
+        font-size: 13px;
+    }
+
+    .wagon-category,
+    .wagon-fuel {
+        font-size: 10px;
+    }
+
+    /* шапка тоже чуть компактнее */
+    .status-item {
+        padding: 3px 6px;
+        font-size: 13px;
+        min-width: 52px;
+    }
+
+    .badge {
+        padding: 3px 8px;
+        font-size: 14px;
+    }
 }
