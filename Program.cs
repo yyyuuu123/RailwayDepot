@@ -17,7 +17,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // Register fake repository
-builder.Services.AddSingleton<ITrackRepository, FakeDepotRepository>();
+builder.Services.AddTransient<ITrackRepository, FakeDepotRepository>();
 
 
 // Добавьте перед Build():

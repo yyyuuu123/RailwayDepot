@@ -13,6 +13,13 @@
     <link rel="stylesheet" href="~/css/monitor.css" asp-append-version="true" />
 </head>
 <body data-theme="light">
+    <!-- ========== ПАНЕЛЬ ОБНОВЛЕНИЯ: часы + индикатор ========== -->
+<div class="update-bar">
+    <span class="update-label">Обновлено</span>
+    <span class="digital-clock" id="updateClock">--:--</span>
+    <span class="update-indicator" id="updateIndicator"></span>
+</div>
+
     <button class="theme-toggle" onclick="toggleTheme()" aria-label="Переключить тему">🌙</button>
 
     <div class="container">
@@ -32,33 +39,33 @@
 
             @if (track.Number is 4 or 5)
             {
-                <div class="inline-wrapper">
-                    <div class="track-row single-line @trackCls">
-                        <div class="track-card">
+                                        <div class="inline-wrapper">
+                                            <div class="track-row single-line @trackCls">
+                                                <div class="track-card">
                             @await Html.PartialAsync("_TrackHeader", (track, lastField))
-                            <div class="wagons-container" style="--cols:@track.Wagons.Count">
+                                                    <div class="wagons-container" style="--cols:@track.Wagons.Count">
                                 @foreach (var w in track.Wagons)
                                 {
-                                    <partial name="_WagonCard" model="w" />
+                                                                        <partial name="_WagonCard" model="w" />
                                 }
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
             }
             else
             {
-                <div class="track-row @trackCls">
-                    <div class="track-card">
+                                        <div class="track-row @trackCls">
+                                            <div class="track-card">
                         @await Html.PartialAsync("_TrackHeader", (track, lastField))
-                        <div class="wagons-container" style="--cols:@track.Wagons.Count">
+                                                <div class="wagons-container" style="--cols:@track.Wagons.Count">
                             @foreach (var w in track.Wagons)
                             {
-                                <partial name="_WagonCard" model="w" />
+                                                                    <partial name="_WagonCard" model="w" />
                             }
-                        </div>
-                    </div>
-                </div>
+                                                </div>
+                                            </div>
+                                        </div>
             }
         }
     </div>

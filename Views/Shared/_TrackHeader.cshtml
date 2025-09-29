@@ -7,10 +7,10 @@
     bool Has(string s) => TrackUiHelper.HasValue(s);
 
     var dl = DateTimeHelper.ParseAndFormatDateTime(t.DeliveryTime);
-    var inl = DateTimeHelper.ParseAndFormatDateTime(t.InspectionEnd);
-    var ml = DateTimeHelper.ParseAndFormatDateTime(t.LoadingEnd);
-    var nl = DateTimeHelper.ParseAndFormatDateTime(t.LoadingNotice);
-    var sl = DateTimeHelper.ParseAndFormatDateTime(t.SealingEnd);
+    var nl = DateTimeHelper.ParseAndFormatDateTime(t.InspectionEnd);
+    var sl = DateTimeHelper.ParseAndFormatDateTime(t.LoadingEnd);
+    var inl = DateTimeHelper.ParseAndFormatDateTime(t.LoadingNotice);
+    var ml = DateTimeHelper.ParseAndFormatDateTime(t.SealingEnd);
     var wr = DateTimeHelper.ParseAndFormatDateTime(t.WagonRemoval);
 }
 
@@ -35,15 +35,15 @@
                 </li>
                 <li class="status-item @(Has(ml)  ? "ok" : "waiting") @(Model.lastField=="LoadingEnd"   ? "last-filled" : "")"
                     data-label="Замеры">
-                    <span>@(Has(ml) ? ml : "⏳")</span>
+                    <span>@(Has(sl) ? sl : "⏳")</span>
                 </li>
                 <li class="status-item @(Has(nl)  ? "ok" : "waiting") @(Model.lastField=="LoadingNotice"? "last-filled" : "")"
                     data-label="Уведомление">
-                    <span>@(Has(nl) ? nl : "⏳")</span>
+                    <span>@(Has(ml) ? ml : "⏳")</span>
                 </li>
                 <li class="status-item @(Has(sl)  ? "ok" : "waiting") @(Model.lastField=="SealingEnd"   ? "last-filled" : "")"
                     data-label="Памятка">
-                    <span>@(Has(sl) ? sl : "⏳")</span>
+                    <span>@(Has(nl) ? nl : "⏳")</span>
                 </li>
                 <li class="status-item @(Has(wr)  ? "ok" : "waiting") @(Model.lastField=="WagonRemoval" ? "last-filled" : "")"
                     data-label="Снятие">
@@ -62,13 +62,13 @@
                     ⛽ Налив: @(Has(inl) ? inl : "⏳ Ожидаем данные")
                 </li>
                 <li class="status-item @(Has(ml)  ? "ok" : "waiting") @(Model.lastField=="LoadingEnd"   ? "last-filled" : "")">
-                    ⏱ Замеры: @(Has(ml) ? ml : "⏳ Ожидаем данные")
+                    ⏱ Замеры: @(Has(sl) ? sl : "⏳ Ожидаем данные")
                 </li>
                 <li class="status-item @(Has(nl)  ? "ok" : "waiting") @(Model.lastField=="LoadingNotice"? "last-filled" : "")">
-                    🔔 Уведомление: @(Has(nl) ? nl : "⏳ Ожидаем данные")
+                    🔔 Уведомление: @(Has(ml) ? ml : "⏳ Ожидаем данные")
                 </li>
                 <li class="status-item @(Has(sl)  ? "ok" : "waiting") @(Model.lastField=="SealingEnd"   ? "last-filled" : "")">
-                    📑 Памятка: @(Has(sl) ? sl : "⏳ Ожидаем данные")
+                    📑 Памятка: @(Has(ml) ? ml : "⏳ Ожидаем данные")
                 </li>
                 <li class="status-item @(Has(wr)  ? "ok" : "waiting") @(Model.lastField=="WagonRemoval" ? "last-filled" : "")">
                     🚛 Снятие: @(Has(wr) ? wr : "⏳ Ожидаем данные")

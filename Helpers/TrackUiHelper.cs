@@ -14,23 +14,19 @@ namespace RailwayDepot.Helpers
         /// </summary>
         public static (string field, string value) GetLastFilledStep(TrackViewModel track)
         {
-            var map = new (string key, Func<string?> getter)[]
+            return new (string, Func<string?>)[]
             {
-                ("DeliveryTime",  ()=>track.DeliveryTime),
-                ("LoadingEnd",    ()=>track.LoadingEnd),
-                ("InspectionEnd", ()=>track.InspectionEnd),
-                ("LoadingNotice", ()=>track.LoadingNotice),
+        ("DeliveryTime",  ()=>track.DeliveryTime),
+        ("InspectionEnd", ()=>track.InspectionEnd),
+        ("LoadingEnd",    ()=>track.LoadingEnd),
+        ("LoadingNotice", ()=>track.LoadingNotice),
                 ("SealingEnd",    ()=>track.SealingEnd),
-                ("WagonRemoval",  ()=>track.WagonRemoval)
-            };
-
-            foreach (var (key, getter) in map)
-            {
-                var val = DateTimeHelper.ParseAndFormatDateTime(getter());
-                if (!string.IsNullOrEmpty(val) && val != "Нет данных" && val != "Неверный формат")
-                    return (key, val);
+        ("WagonRemoval",  ()=>track.WagonRemoval)
             }
-            return (null!, null!);
+            .Where(kv => !string.IsNullOrEmpty(DateTimeHelper.ParseAndFormatDateTime(kv.Item2())))
+            .OrderByDescending(kv => DateTime.TryParse(DateTimeHelper.ParseAndFormatDateTime(kv.Item2()), out var dt) ? dt : DateTime.MinValue)
+            .Select(kv => (kv.Item1, DateTimeHelper.ParseAndFormatDateTime(kv.Item2())))
+            .FirstOrDefault();
         }
 
         /// <summary>
@@ -38,5 +34,7 @@ namespace RailwayDepot.Helpers
         /// </summary>
         public static bool HasValue(string? s) =>
             !string.IsNullOrEmpty(s) && s != "Нет данных" && s != "Неверный формат";
+
+
     }
 }

@@ -1,6 +1,7 @@
 ﻿const tooltip = document.getElementById('tooltip');
 let hideTimeout, currentWagon = null;
 
+
 /* ---------- экранирование ---------- */
 const esc = str => str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 
@@ -93,6 +94,97 @@ function toggleTheme() {
     body.dataset.theme = next;
     document.querySelector('.theme-toggle').textContent = next === 'light' ? '🌙' : '☀️';
 }
+
+/* ---------- throttle на скролл/ресайз ---------- */
+function throttle(fn, wait) {
+    let t = 0;
+    return function (...a) {
+        const now = performance.now();
+        if (now - t > wait) { t = now; fn.apply(this, a); }
+    };
+}
+/* ---------- электронные часы ---------- */
+const clock = document.getElementById('updateClock');
+const indicator = document.getElementById('updateIndicator');
+
+function pad(n) { return n.toString().padStart(2, '0'); }
+
+function updateClock() {
+    const now = new Date();
+    clock.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+/* ---------- авто-обновление данных ---------- */
+const UPDATE_INTERVAL = 10_000; // 60-1 минута
+let lastUpdateTime = new Date();
+
+async function fetchUpdate() {
+    try {
+        const response = await fetch('/Update', { method: 'GET' });
+        if (!response.ok) throw new Error('network');
+        const data = await response.json(); // [{number:8,wagons:[...]}, ...]
+        renderUpdate(data);
+        lastUpdateTime = new Date();
+    } catch (e) {
+        console.warn('Обновление не удалось', e);
+    }
+}
+
+function renderUpdate(tracks) {
+    tracks.forEach(track => {
+        const row = document.querySelector(`.track-row.t${track.number}`);
+        if (!row) return;
+
+        /* 1. обновляем статус-блоки */
+        const lastField = track.lastField || '';
+        row.querySelectorAll('.status-item').forEach(item => {
+            item.classList.toggle('last-filled', item.dataset.label === lastField);
+        });
+
+        /* 2. перерисовываем вагоны – картинка БЕЗ ИЗМЕНЕНИЯ пути */
+        const container = row.querySelector('.wagons-container');
+        if (container) {
+            container.innerHTML = ''; // очищаем
+            const imgUrl = '/img/tank'; // ← один раз формируем URL
+            track.wagons.forEach(w => {
+                const card = document.createElement('div');
+                card.className = 'wagon-wrapper';
+                card.innerHTML = `
+                    <div class="wagon ${w.rhNumber ? 'damaged' : 'healthy'}"
+                         data-number="${w.number}"
+                         data-product="${w.product}"
+                         data-productfull="${w.productFullName}"
+                         data-fromunder="${w.fromUnder}"
+                         data-model="${w.model}"
+                         data-loadcapacity="${w.loadCapacity}"
+                         data-rh="${w.rhNumber || ''}">
+                        <div class="wagon-fuel">${w.product}</div>
+                       <picture class="wagon-img">
+            <img src="${imgUrl}" width="80" height="50"
+                 role="presentation" alt="Цистерна">
+        </picture>
+                        <div class="wagon-number">${w.number}</div>
+                        <div class="wagon-category">${w.category}</div>
+                        ${w.rhNumber ? `<div class="wagon-fault">Неисправность: ${w.rhNumber}</div>` : ''}
+                    </div>`;
+                container.appendChild(card);
+            });
+        }
+    });
+
+    blinkUpdate();
+}
+
+function blinkUpdate() {
+    indicator.style.animation = 'none';
+    setTimeout(() => indicator.style.animation = 'pulse 1.5s infinite', 10);
+}
+
+/* ---------- первое обновление и таймер ---------- */
+document.addEventListener('DOMContentLoaded', fetchUpdate);
+setInterval(fetchUpdate, UPDATE_INTERVAL);
 
 /* ---------- throttle на скролл/ресайз ---------- */
 function throttle(fn, wait) {

@@ -1,7 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using RailwayDepot.Helpers;
 using RailwayDepot.Models;
 using RailwayDepot.ViewModels;
 using System.Collections.Generic;
+
 
 public class DepotController : Controller
 {
@@ -31,6 +33,7 @@ public class DepotController : Controller
                 SealingEnd = t.SealingEnd,
                 ReleasePermission = t.ReleasePermission,
                 OperationCompletion = t.OperationCompletion,
+                WagonRemoval = t.WagonRemoval,
                 Wagons = t.Wagons
             })
             .OrderBy(t => t.Number == 8 ? 0 :
@@ -49,5 +52,20 @@ public class DepotController : Controller
                 //Message = "Не удалось загрузить данные о путях"
             });
         }
+    }
+
+
+    [HttpGet("Update")]
+    public async Task<IActionResult> Update()
+    {
+        var tracks = await _depotApiService.GetRealTracksAsync();
+        var dto = tracks.Select(t => new
+        {
+            t.Number,
+            t.Wagons,
+            lastField = TrackUiHelper.GetLastFilledStep(t).field
+        }).ToList();
+
+        return Json(dto);
     }
 }
