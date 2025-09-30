@@ -1,19 +1,25 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
 using RailwayDepot.Helpers;
 using RailwayDepot.Models;
 using RailwayDepot.ViewModels;
 using System.Collections.Generic;
-
+using System.Diagnostics;
 
 public class DepotController : Controller
 {
     private readonly ITrackRepository _repository;
     private readonly DepotApiService _depotApiService;
+    private readonly ILogger<DepotController> _logger;
 
-    public DepotController(ITrackRepository repository, DepotApiService depotApiService)
+    public DepotController(
+        ITrackRepository repository,
+        DepotApiService depotApiService,
+        ILogger<DepotController> logger)
     {
         _repository = repository;
         _depotApiService = depotApiService;
+        _logger = logger;
     }
 
     public async Task<IActionResult> Index()
@@ -42,30 +48,35 @@ public class DepotController : Controller
                          t.Number == 5 ? 3 : 4)
             .ToList();
 
+            _logger.LogInformation("Index: успешно загружено {Count} путей", viewModel.Count);
+
             return View(viewModel);
         }
         catch (Exception ex)
         {
-            //_logger.LogError(ex, "Ошибка при загрузке данных о путях");
-            return View("Error", new ErrorViewModel
+            _logger.LogError(ex, "Ошибка при загрузке данных о путях");
+
+            return View("Error", new RailwayDepot.Models.ErrorViewModel
             {
-                //Message = "Не удалось загрузить данные о путях"
+                RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier
             });
         }
     }
 
-
     [HttpGet("Update")]
     public async Task<IActionResult> Update()
     {
-        var tracks = await _depotApiService.GetRealTracksAsync();
-        var dto = tracks.Select(t => new
+        try
         {
-            t.Number,
-            t.Wagons,
-            lastField = TrackUiHelper.GetLastFilledStep(t).field
-        }).ToList();
+            var tracks = await _depotApiService.GetRealTracksAsync();
+            _logger.LogInformation("Update: успешно получено {Count} путей", tracks.Count());
 
-        return Json(dto);
+            return Json(tracks);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Ошибка при обновлении данных (Update)");
+            return StatusCode(500, "Ошибка при получении данных");
+        }
     }
 }

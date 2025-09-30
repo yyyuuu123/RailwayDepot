@@ -66,11 +66,12 @@ body {
     width: 100%;
     max-width: 100%;
     margin: 0;
-    опен display: flex;
+    display: flex;
     flex-direction: column;
     gap: 18px;
 }
 
+/* общий вид карточек и строк — с анимацией входа */
 .track-card,
 .track-row {
     background: var(--card);
@@ -89,6 +90,7 @@ body {
     }
 }
 
+/* ========== TRACK ROWS ========== */
 .track-row {
     display: flex;
     gap: 16px;
@@ -169,6 +171,7 @@ body {
     font-weight: 600;
 }
 
+    /* статус-виды */
     .status-item.ok {
         background: var(--ok);
         color: #fff;
@@ -196,6 +199,7 @@ body {
         box-shadow: 0 0 20px var(--gold-shadow);
     }
 
+/* статус-анимации */
 @keyframes glowPulse {
     from {
         box-shadow: 0 3px 8px rgba(44,160,108,.4);
@@ -358,6 +362,7 @@ body {
         border-bottom: 12px solid rgba(255,255,255,.95);
     }
 
+/* тёмная тема — стрелки тултипа */
 [data-theme="dark"] .tooltip.arrow-down::after {
     border-top-color: rgba(42,42,42,.95);
 }
@@ -416,7 +421,7 @@ body {
         color: var(--gold-dark);
     }
 
-/* ========== АДАПТИВ ========== */
+/* ========== АДАПТИВ (мелкие экраны) ========== */
 @media (max-width: 768px) {
     .track-row.half-row {
         flex: 1 1 100%;
@@ -459,7 +464,7 @@ body {
 }
 
 /* ========== СПЕЦ-РЕЖИМЫ ТУПИКОВ ========== */
-/* 4 и 5: встроенная рамка + размер как 8-9 */
+/* поведение single-line статуса (4/5) */
 .track-row.single-line .status-item {
     position: relative;
     padding: 0 12px 8px;
@@ -520,16 +525,13 @@ body {
         font-size: 18px;
     }
 
-/* ширина вагона по тупику */
-.track-row.t4, .track-row.t5 {
+/* ширина вагона по тупику (4,5,8,9) */
+.track-row.t4, .track-row.t5, .track-row.t8, .track-row.t9 {
+    /* т. к. для 4/5 и 8/9 используется 100px */
     --wagon-width: 100px;
 }
 
-.track-row.t8, .track-row.t9 {
-    --wagon-width: 100px;
-}
-
-    /* компактная шапка 4,5,8,9 */
+    /* компактная шапка для t8/t9 и single-line t4/t5 */
     .track-row.t8 .track-header,
     .track-row.t9 .track-header,
     .track-row.single-line.t4 .track-header,
@@ -610,7 +612,6 @@ body {
 
 /* ===== 50″ Full-HD @ 100 % зум – уменьшаем подписи ===== */
 @media (max-width: 1920px) and (max-height: 1080px) and (min-resolution: 96dpi) {
-    /* уменьшаем сам вагон и расстояние */
     :root {
         --wagon-width: 66px;
     }
@@ -697,4 +698,12 @@ body {
         transform: scale(1);
         opacity: 1;
     }
+}
+
+/* ========== ОТКЛЮЧЕНИЕ АНИМАЦИЙ ПРИ АВТООБНОВЛЕНИИ ========== */
+.no-anim .track-card,
+.no-anim .track-row {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
 }

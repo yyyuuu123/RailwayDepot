@@ -1,45 +1,27 @@
-﻿const tooltip = document.getElementById('tooltip');
-let hideTimeout, currentWagon = null;
+﻿/* ---------- тултип + часы (рефакторинг, логика не изменена) ---------- */
 
+/* ---------- общие элементы / утилиты ---------- */
+const tooltip = document.getElementById('tooltip');
+let hideTimeout = null;
+let currentWagon = null;
 
-/* ---------- экранирование ---------- */
-const esc = str => str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+const _escMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const esc = str => String(str || '').replace(/[&<>"']/g, m => _escMap[m]);
 
-/* ---------- делегирование ---------- */
-document.querySelectorAll('.wagons-container').forEach(cnt => {
-    cnt.addEventListener('mouseover', e => {
-        const wrap = e.target.closest('.wagon-wrapper');
-        if (wrap) onWagonEnter({ currentTarget: wrap });
-    });
-    cnt.addEventListener('mouseout', e => {
-        const wrap = e.target.closest('.wagon-wrapper');
-        if (wrap && !wrap.contains(e.relatedTarget))
-            onWagonLeave({ currentTarget: wrap });
-    });
-});
+const pad = n => n.toString().padStart(2, '0');
 
-function onWagonEnter(ev) {
-    clearTimeout(hideTimeout);
-    const wrap = ev.currentTarget;
-    const wagon = wrap.querySelector('.wagon');
-    if (currentWagon === wagon) return;
-    currentWagon = wagon;
+/* ---------- тултип: формирование содержимого и показ ---------- */
+function determineFuelClass(prod) {
+    const p = String(prod || '').toLowerCase();
+    if (p.includes('бензин')) return 'fuel-gasoline';
+    if (p.includes('диз')) return 'fuel-diesel';
+    if (p.includes('маз')) return 'fuel-mazut';
+    if (p.includes('кер')) return 'fuel-kerosene';
+    return 'fuel-oil';
+}
 
-    const num = esc(wagon.dataset.number || 'Неизвестно');
-    const prod = esc(wagon.dataset.productfull || wagon.dataset.product || 'Неизвестно');
-    const fr = esc(wagon.dataset.fromunder || 'Неизвестно');
-    const mod = esc(wagon.dataset.model || 'Неизвестно');
-    const load = esc(wagon.dataset.loadcapacity || 'Неизвестно');
-    const rh = esc(wagon.dataset.rh || '');
-
-    let fuelClass = 'fuel-oil';
-    if (prod.toLowerCase().includes('бензин')) fuelClass = 'fuel-gasoline';
-    else if (prod.toLowerCase().includes('диз')) fuelClass = 'fuel-diesel';
-    else if (prod.toLowerCase().includes('маз')) fuelClass = 'fuel-mazut';
-    else if (prod.toLowerCase().includes('кер')) fuelClass = 'fuel-kerosene';
-
-    tooltip.className = `tooltip ${fuelClass}`;
-    tooltip.innerHTML = `
+function buildTooltipHTML({ num, prod, fr, mod, load, rh }) {
+    return `
         <div style="text-align:center;margin-bottom:16px">
             <strong style="font-size:20px;color:var(--accent)">🚂 Вагон №${num}</strong>
         </div>
@@ -56,6 +38,29 @@ function onWagonEnter(ev) {
         </div>
         ${rh ? `<div style="margin-top:12px;padding:12px;background:linear-gradient(90deg,rgba(198,40,40,.1),transparent);border-radius:8px;border-left:4px solid var(--warn)"><strong style="color:var(--warn)">⚠️ Неисправность:</strong><br><span style="color:var(--warn);font-weight:600">${rh}</span></div>` : ''}
     `;
+}
+
+function onWagonEnter(ev) {
+    clearTimeout(hideTimeout);
+    const wrap = ev.currentTarget;
+    const wagon = wrap.querySelector('.wagon');
+    if (!wagon || currentWagon === wagon) return;
+
+    currentWagon = wagon;
+
+    const data = {
+        num: esc(wagon.dataset.number || 'Неизвестно'),
+        prod: esc(wagon.dataset.productfull || wagon.dataset.product || 'Неизвестно'),
+        fr: esc(wagon.dataset.fromunder || 'Неизвестно'),
+        mod: esc(wagon.dataset.model || 'Неизвестно'),
+        load: esc(wagon.dataset.loadcapacity || 'Неизвестно'),
+        rh: esc(wagon.dataset.rh || '')
+    };
+
+    const fuelClass = determineFuelClass(data.prod);
+    tooltip.className = `tooltip ${fuelClass}`;
+    tooltip.innerHTML = buildTooltipHTML(data);
+
     positionTooltip(wrap);
     tooltip.classList.add('show');
 }
@@ -65,14 +70,14 @@ function onWagonLeave() {
     hideTimeout = setTimeout(() => tooltip.classList.remove('show'), 150);
 }
 
+/* ---------- позиционирование тултипа ---------- */
 function positionTooltip(el) {
     const r = el.getBoundingClientRect();
     const ttH = tooltip.offsetHeight;
-    const margin = 16;                       // отступ от вагона
-    let y = r.top - ttH - margin;     // пробуем сверху
-    const arrow = y < margin ? 'arrow-up'   // не хватает места – снизу
-        : 'arrow-down';
+    const margin = 16;
 
+    let y = r.top - ttH - margin;
+    const arrow = y < margin ? 'arrow-up' : 'arrow-down';
     if (arrow === 'arrow-up') y = r.bottom + margin;
 
     let x = r.left + r.width / 2 - tooltip.offsetWidth / 2;
@@ -86,113 +91,95 @@ function positionTooltip(el) {
     tooltip.style.top = y + 'px';
 }
 
-/* ---------- переключатель темы ---------- */
+/* ---------- тема ---------- */
 function toggleTheme() {
     const body = document.body;
-    const cur = body.dataset.theme || 'light';
-    const next = cur === 'light' ? 'dark' : 'light';
+    const next = (body.dataset.theme || 'light') === 'light' ? 'dark' : 'light';
     body.dataset.theme = next;
-    document.querySelector('.theme-toggle').textContent = next === 'light' ? '🌙' : '☀️';
+    const btn = document.querySelector('.theme-toggle');
+    if (btn) btn.textContent = next === 'light' ? '🌙' : '☀️';
 }
 
-/* ---------- throttle на скролл/ресайз ---------- */
-function throttle(fn, wait) {
-    let t = 0;
-    return function (...a) {
-        const now = performance.now();
-        if (now - t > wait) { t = now; fn.apply(this, a); }
-    };
-}
-/* ---------- электронные часы ---------- */
+/* ---------- часы ---------- */
 const clock = document.getElementById('updateClock');
 const indicator = document.getElementById('updateIndicator');
 
-function pad(n) { return n.toString().padStart(2, '0'); }
-
 function updateClock() {
     const now = new Date();
-    clock.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    if (clock) clock.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
 }
 updateClock();
 setInterval(updateClock, 1000);
 
-/* ---------- авто-обновление данных ---------- */
-const UPDATE_INTERVAL = 10_000; // 60-1 минута
-let lastUpdateTime = new Date();
+/* ---------- НЕЗАМЕТНАЯ ПЕРЕРИСОВКА ТОЛЬКО .container ---------- */
+const UPDATE_INTERVAL = 60_000; // 10 с
 
 async function fetchUpdate() {
     try {
-        const response = await fetch('/Update', { method: 'GET' });
-        if (!response.ok) throw new Error('network');
-        const data = await response.json(); // [{number:8,wagons:[...]}, ...]
-        renderUpdate(data);
-        lastUpdateTime = new Date();
+        if (indicator) indicator.style.animation = 'none';
+
+        const html = await fetch('/', { cache: 'no-store' })
+            .then(r => { if (!r.ok) throw r.status; return r.text(); });
+
+        const newDoc = new DOMParser().parseFromString(html, 'text/html');
+        const freshContainer = newDoc.querySelector('.container');
+        if (!freshContainer) { console.warn('нет .container в ответе'); return; }
+
+        const oldContainer = document.querySelector('.container');
+        if (!oldContainer) { console.warn('нет текущего .container на странице'); return; }
+
+        freshContainer.classList.add('no-anim');
+        oldContainer.replaceWith(freshContainer);
+
+        reattachHandlers();
+        blinkUpdate();
     } catch (e) {
         console.warn('Обновление не удалось', e);
+    } finally {
+        if (indicator) indicator.style.animation = 'pulse 1.5s infinite';
     }
 }
 
-function renderUpdate(tracks) {
-    tracks.forEach(track => {
-        const row = document.querySelector(`.track-row.t${track.number}`);
-        if (!row) return;
+/* ---------- перевешивание обработчиков на новый DOM ---------- */
+function reattachHandlers() {
+    const btn = document.querySelector('.theme-toggle');
+    if (btn) btn.onclick = toggleTheme;
 
-        /* 1. обновляем статус-блоки */
-        const lastField = track.lastField || '';
-        row.querySelectorAll('.status-item').forEach(item => {
-            item.classList.toggle('last-filled', item.dataset.label === lastField);
+    document.querySelectorAll('.wagons-container').forEach(cnt => {
+        // Используем делегирование по hover-эвентам (как было по логике)
+        cnt.addEventListener('mouseover', e => {
+            const wrap = e.target.closest('.wagon-wrapper');
+            if (wrap) onWagonEnter({ currentTarget: wrap });
         });
-
-        /* 2. перерисовываем вагоны – картинка БЕЗ ИЗМЕНЕНИЯ пути */
-        const container = row.querySelector('.wagons-container');
-        if (container) {
-            container.innerHTML = ''; // очищаем
-            const imgUrl = '/img/tank'; // ← один раз формируем URL
-            track.wagons.forEach(w => {
-                const card = document.createElement('div');
-                card.className = 'wagon-wrapper';
-                card.innerHTML = `
-                    <div class="wagon ${w.rhNumber ? 'damaged' : 'healthy'}"
-                         data-number="${w.number}"
-                         data-product="${w.product}"
-                         data-productfull="${w.productFullName}"
-                         data-fromunder="${w.fromUnder}"
-                         data-model="${w.model}"
-                         data-loadcapacity="${w.loadCapacity}"
-                         data-rh="${w.rhNumber || ''}">
-                        <div class="wagon-fuel">${w.product}</div>
-                       <picture class="wagon-img">
-            <img src="${imgUrl}" width="80" height="50"
-                 role="presentation" alt="Цистерна">
-        </picture>
-                        <div class="wagon-number">${w.number}</div>
-                        <div class="wagon-category">${w.category}</div>
-                        ${w.rhNumber ? `<div class="wagon-fault">Неисправность: ${w.rhNumber}</div>` : ''}
-                    </div>`;
-                container.appendChild(card);
-            });
-        }
+        cnt.addEventListener('mouseout', e => {
+            const wrap = e.target.closest('.wagon-wrapper');
+            if (wrap && !wrap.contains(e.relatedTarget)) onWagonLeave();
+        });
     });
-
-    blinkUpdate();
 }
 
+/* ---------- визуальный индикатор обновления ---------- */
 function blinkUpdate() {
-    indicator.style.animation = 'none';
-    setTimeout(() => indicator.style.animation = 'pulse 1.5s infinite', 10);
+    const ind = document.getElementById('updateIndicator');
+    if (ind) {
+        ind.style.animation = 'none';
+        setTimeout(() => ind.style.animation = 'pulse 1.5s infinite', 10);
+    }
 }
 
-/* ---------- первое обновление и таймер ---------- */
-document.addEventListener('DOMContentLoaded', fetchUpdate);
-setInterval(fetchUpdate, UPDATE_INTERVAL);
+/* ---------- запуск и таймер ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(fetchUpdate, 1000);
+    setInterval(fetchUpdate, UPDATE_INTERVAL);
+});
 
-/* ---------- throttle на скролл/ресайз ---------- */
-function throttle(fn, wait) {
+/* ---------- скрыть тултип при скролле/ресайзе (throttle) ---------- */
+const throttle = (fn, wait) => {
     let t = 0;
-    return function (...a) {
+    return (...a) => {
         const now = performance.now();
-        if (now - t > wait) { t = now; fn.apply(this, a); }
+        if (now - t > wait) { t = now; fn(...a); }
     };
-}
-window.addEventListener('scroll', throttle(() => tooltip.classList.remove('show'), 150), { passive: true });
-window.addEventListener('resize', throttle(() => tooltip.classList.remove('show'), 150), { passive: true });
+};
+window.addEventListener('scroll', throttle(() => tooltip && tooltip.classList.remove('show'), 150), { passive: true });
+window.addEventListener('resize', throttle(() => tooltip && tooltip.classList.remove('show'), 150), { passive: true });
