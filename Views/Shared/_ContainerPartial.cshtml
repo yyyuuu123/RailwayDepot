@@ -1,0 +1,54 @@
+﻿@model List<RailwayDepot.ViewModels.TrackViewModel>
+@using RailwayDepot.Helpers
+
+@{
+    Layout = null;
+}
+
+<div class="container">
+    @foreach (var track in Model.OrderBy(t => t.Number == 8 ? 0 : t.Number == 9 ? 1 : t.Number == 4 ? 2 : t.Number == 5 ? 3 : 4))
+    {
+        var (lastField, lastValue) = TrackUiHelper.GetLastFilledStep(track);
+
+        // класс тупика для CSS-переменной ширины вагона
+        string trackCls = track.Number switch
+        {
+            4 => "t4",
+            5 => "t5",
+            8 => "t8",
+            9 => "t9",
+            _ => ""
+        };
+
+        @if (track.Number is 4 or 5)
+        {
+            <div class="inline-wrapper">
+                <div class="track-row single-line @trackCls">
+                    <div class="track-card">
+                        @await Html.PartialAsync("_TrackHeader", (track, lastField))
+                        <div class="wagons-container" style="--cols:@track.Wagons.Count">
+                            @foreach (var w in track.Wagons)
+                            {
+                                <partial name="_WagonCard" model="w" />
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="track-row @trackCls">
+                <div class="track-card">
+                    @await Html.PartialAsync("_TrackHeader", (track, lastField))
+                    <div class="wagons-container" style="--cols:@track.Wagons.Count">
+                        @foreach (var w in track.Wagons)
+                        {
+                            <partial name="_WagonCard" model="w" />
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

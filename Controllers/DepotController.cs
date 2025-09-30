@@ -71,7 +71,7 @@ public class DepotController : Controller
             var tracks = await _depotApiService.GetRealTracksAsync();
             _logger.LogInformation("Update: успешно получено {Count} путей", tracks.Count());
 
-            return Json(tracks);
+            return PartialView("_ContainerPartial", tracks);
         }
         catch (Exception ex)
         {
