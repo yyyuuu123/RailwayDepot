@@ -22,6 +22,17 @@
     else if (Has(inl)) actualLastField = "LoadingNotice";
     else if (Has(nl)) actualLastField = "InspectionEnd";
     else if (Has(dl)) actualLastField = "DeliveryTime";
+
+    string DetermineFuelClass(string product)
+    {
+        if (string.IsNullOrWhiteSpace(product)) return "fuel-oil";
+        var p = product.ToLower();
+        if (p.Contains("бензин")) return "fuel-gasoline";
+        if (p.Contains("диз")) return "fuel-diesel";
+        if (p.Contains("маз")) return "fuel-mazut";
+        if (p.Contains("кер")) return "fuel-kerosene";
+        return "fuel-oil";
+    }
 }
 
 <div class="track-header">
@@ -30,6 +41,25 @@
             <h3>Тупик @t.Number</h3>
             <div class="badge">@t.Wagons.Count вагонов</div>
         </div>
+
+        <div class="product-chips">
+            @{
+                var productStat = t.Wagons
+            .GroupBy(w => w.Product)
+            .Select(g => new { Product = g.Key, Count = g.Count() })
+            .OrderByDescending(x => x.Count)
+            .ToList();
+            }
+        </div>
+
+        <div class="product-chips">
+            @foreach (var item in productStat)
+            {
+                <span class="chip @DetermineFuelClass(item.Product)">@item.Product - <sup>@item.Count</sup></span>
+            }
+        </div>
+
+
 
         @if (compact)
         {

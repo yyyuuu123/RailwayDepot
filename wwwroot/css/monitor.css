@@ -708,26 +708,102 @@ body {
     transform: none !important;
 }
 
-/* 24″ Full-HD — уменьшаем gap и чуть сжимаем тупики 4/5 */
-@media (max-width: 1920px) and (max-height: 1080px) {
-    .container {
-        gap: 6px; /* было 18px → меньше "воздуха" */
-    }
-
-    .track-row.t4,
-    .track-row.t5 {
-        --wagon-width: 95px; /* было 100px → -5% */
-    }
-}
-
-/* 50″ и больше (больше 1920px) — ещё меньше gap и ещё уже тупики */
-@media (min-width: 1921px) {
+/* 50″ Full-HD (1920×1080) — тоже 1920px, но большая диагональ */
+@media (max-width: 1920px) and (min-resolution: 96dpi) {
     .container {
         gap: 6px; /* почти без отступов */
     }
 
     .track-row.t4,
     .track-row.t5 {
-        --wagon-width: 20px; /* было 100px → -10% */
+        --wagon-width: 80px; /* компактно для 50″ */
+    }
+}
+
+/* 2К / 4K мониторы (2560px и выше) — реальное «много места» */
+@media (min-width: 2560px) {
+    .container {
+        gap: 10px; /* минимальный зазор */
+    }
+
+    .track-row.t4,
+    .track-row.t5 {
+        --wagon-width: 100px; /* ещё уже */
+    }
+}
+
+/* ===== БЛОК ПРОДУКТОВ ===== */
+.product-chips {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0px;
+    margin-left: 12px; /* отступ от заголовка */
+    align-items: center;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: default;
+    transition: transform .2s, box-shadow .2s;
+    animation: fadeIn .4s ease-out both;
+}
+
+    .chip:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    }
+
+    /* цвета продуктов (уже есть в вашем CSS) */
+    .chip.fuel-gasoline {
+        background: #fff8dc;
+        color: #b8860b;
+        border: 1px solid #ffd700;
+    }
+
+    .chip.fuel-diesel {
+        background: #e8f5e9;
+        color: #2e7d32;
+        border: 1px solid #4caf50;
+    }
+
+    .chip.fuel-mazut {
+        background: #fff3e0;
+        color: #e65100;
+        border: 1px solid #ff9800;
+    }
+
+    .chip.fuel-kerosene {
+        background: #f3e5f5;
+        color: #6a1b9a;
+        border: 1px solid #9c27b0;
+    }
+
+    .chip.fuel-oil {
+        background: #eceff1;
+        color: #37474f;
+        border: 1px solid #90a4ae;
+    }
+
+sup {
+    margin-left: 4px;
+    font-size: 16px;
+    opacity: .8;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
