@@ -1,4 +1,9 @@
-﻿/* ---------- тултип + часы (рефакторинг, логика не изменена) ---------- */
+﻿/* ---------- настройки ---------- */
+const CLOCK_INTERVAL = 1000 * 60;       // часы обновляем раз в минуту (минуты меняются)
+const UPDATE_INTERVAL = 1000 * 60 * 5;  // каждые 5 минут обновляем контейнер
+const FIRST_UPDATE_DELAY = 5000;        // первая подгрузка через 5 секунд (чтобы не ждать)
+
+/* ---------- тултип + часы (рефакторинг, логика не изменена) ---------- */
 
 /* ---------- общие элементы / утилиты ---------- */
 const tooltip = document.getElementById("tooltip");
@@ -109,10 +114,10 @@ function updateClock() {
     if (clock) clock.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
 }
 updateClock();
-setInterval(updateClock, 6000);
+setInterval(updateClock, CLOCK_INTERVAL);
 
 /* ---------- НЕЗАМЕТНАЯ ПЕРЕРИСОВКА ТОЛЬКО .container ---------- */
-const UPDATE_INTERVAL = 60_000; // 10 с
+/*const UPDATE_INTERVAL = 60_000; // 10 с*/
 
 async function fetchUpdate() {
     try {
@@ -171,7 +176,8 @@ function blinkUpdate() {
 
 /* ---------- запуск и таймер ---------- */
 document.addEventListener("DOMContentLoaded", () => {
-    setTimeout(fetchUpdate, 6000);
+    reattachHandlers();             // <--- сразу вешаем обработчики
+    setTimeout(fetchUpdate, FIRST_UPDATE_DELAY);
     setInterval(fetchUpdate, UPDATE_INTERVAL);
 });
 

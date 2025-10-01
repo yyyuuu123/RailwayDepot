@@ -707,3 +707,27 @@ body {
     opacity: 1 !important;
     transform: none !important;
 }
+
+/* 24″ Full-HD — уменьшаем gap и чуть сжимаем тупики 4/5 */
+@media (max-width: 1920px) and (max-height: 1080px) {
+    .container {
+        gap: 6px; /* было 18px → меньше "воздуха" */
+    }
+
+    .track-row.t4,
+    .track-row.t5 {
+        --wagon-width: 95px; /* было 100px → -5% */
+    }
+}
+
+/* 50″ и больше (больше 1920px) — ещё меньше gap и ещё уже тупики */
+@media (min-width: 1921px) {
+    .container {
+        gap: 6px; /* почти без отступов */
+    }
+
+    .track-row.t4,
+    .track-row.t5 {
+        --wagon-width: 20px; /* было 100px → -10% */
+    }
+}
