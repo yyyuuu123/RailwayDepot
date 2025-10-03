@@ -467,7 +467,7 @@ body {
 /* поведение single-line статуса (4/5) */
 .track-row.single-line .status-item {
     position: relative;
-    padding: 0 12px 8px;
+    padding: 0 12px;
     font-size: 18px;
     line-height: 1.4;
     border: 1px solid var(--border);
@@ -475,6 +475,10 @@ body {
     border-radius: 0 0 6px 6px;
     overflow: visible;
     min-width: 80px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
     .track-row.single-line .status-item::before {
@@ -488,8 +492,8 @@ body {
         font-size: 18px;
         font-weight: 700;
         line-height: 26px;
-        color: var(--ink);
-        background: var(--card);
+        color: #fff;
+        background: var(--accent);
         border: 2px solid var(--border);
         border-radius: 4px;
         white-space: nowrap;
@@ -520,9 +524,57 @@ body {
 
     .track-row.single-line .status-item > span {
         display: block;
-        margin-top: 16px;
         text-align: center;
         font-size: 18px;
+    }
+
+    /* Единый стиль для компактного вида (тупики 4 и 5), аналогично 8 и 9: для ok - зеленый фон, белый текст; для waiting - серый фон, белый текст */
+    .track-row.single-line .status-item.ok {
+        background: var(--ok);
+        color: #fff;
+        border-color: transparent;
+        box-shadow: 0 3px 8px rgba(44,160,108,.4);
+        animation: glowPulse 2s ease-in-out infinite alternate;
+    }
+
+        .track-row.single-line .status-item.ok span {
+            color: #fff;
+        }
+
+    .track-row.single-line .status-item.waiting {
+        background: var(--muted);
+        color: #fff;
+        border-color: transparent;
+        animation: none; /* убираем shimmer для единства */
+        border-style: solid;
+    }
+
+        .track-row.single-line .status-item.waiting span {
+            color: #fff;
+        }
+
+    .track-row.single-line .status-item.last-filled {
+        border: 3px solid var(--gold);
+        background: linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 25%,var(--gold-dark) 50%,var(--gold) 75%,var(--gold-light) 100%);
+        background-size: 400% 400%;
+        color: #8b4513;
+        animation: catFurShimmer 3s ease-in-out infinite;
+        box-shadow: 0 0 20px var(--gold-shadow);
+    }
+
+        .track-row.single-line .status-item.last-filled span {
+            color: #8b4513;
+        }
+
+    .track-row.single-line .status-item:hover {
+        box-shadow: 0 2px 8px rgba(0,0,0,.1);
+        transition: box-shadow .2s;
+    }
+
+    .track-row.single-line .status-item::before {
+        background: var(--accent);
+        box-shadow: 0 1px 4px rgba(0,0,0,.05);
+        color: #fff;
     }
 
 /* ширина вагона по тупику (4,5,8,9) */
@@ -807,3 +859,47 @@ sup {
         transform: translateY(0);
     }
 }
+
+
+
+/* ===== Компактный вид для тупиков 4 и 5 ===== */
+.track-row.single-line.t4 .status-item,
+.track-row.single-line.t5 .status-item {
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column; /* лейбл сверху, время снизу */
+    justify-content: flex-end; /* прижимаем время к низу */
+    align-items: center;
+    padding: 2px 6px; /* компактные отступы */
+    font-size: 15px; /* как у тупиков 8/9 */
+    line-height: 1.1;
+    min-width: 60px; /* можно регулировать ширину */
+    height: 32px; /* фиксированная компактная высота */
+    position: relative;
+}
+
+    /* Лейбл сверху */
+    .track-row.single-line.t4 .status-item::before,
+    .track-row.single-line.t5 .status-item::before {
+        content: attr(data-label);
+        position: absolute;
+        top: -18px; /* расстояние до лейбла */
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 12px; /* можно чуть увеличить, если нужно */
+        font-weight: 700;
+        color: #fff;
+        background: var(--accent);
+        padding: 2px 6px;
+        border-radius: 4px;
+        white-space: nowrap;
+        z-index: 1;
+    }
+
+    /* Время внутри блока */
+    .track-row.single-line.t4 .status-item span,
+    .track-row.single-line.t5 .status-item span {
+        display: block;
+        font-size: 15px; /* теперь как у 8/9 */
+        line-height: 1;
+    }

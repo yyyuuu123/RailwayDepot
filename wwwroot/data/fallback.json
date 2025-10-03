@@ -1,0 +1,1919 @@
+﻿{
+
+  "LoadingDates": [
+
+    {
+
+      "Track": 4,
+
+      "Period": "01.10.2025 0:00:00",
+
+      "Delivery": 3,
+
+      "DeliveryTime": "01.01.0001 7:53:00",
+
+      "OperationStatus": "Налив",
+
+      "InspectionEnd": "01.10.2025 8:23:00",
+
+      "LoadingNotice": "01.10.2025 8:28:00",
+
+      "LoadingEnd": "01.10.2025 0:00:00",
+
+      "SealingEnd": "01.10.2025 0:00:00",
+
+      "LabData": "01.10.2025 0:00:00",
+
+      "NotificationIssue": "01.01.0001 0:00:00",
+
+      "ReleasePermission": "01.10.2025 0:00:00",
+
+      "OperationCompletion": "01.10.2025 0:00:00",
+
+      "WagonRemoval": "01.10.2025 0:00:00",
+
+      "Wagons": [
+
+        {
+
+          "Wagon": 53995957,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 144754,
+
+          "FromUnder": "Мазут",
+
+          "Product": "М-100, 1,5%, малозольный, 25 С",
+
+          "WagonDelivery": "01.10.2025 7:53:00",
+
+          "ProductShortName": "М100",
+
+          "WagonCategory": "М",
+
+          "RHNumber": "",
+
+          "LineNumber": "1"
+
+        },
+
+        {
+
+          "Wagon": 73057648,
+
+          "LoadСapacity": 60,
+
+          "Model": "15-1443-06",
+
+          "Mileage": 33733,
+
+          "FromUnder": "Мазут",
+
+          "Product": "М-100, 1,5%, малозольный, 25 С",
+
+          "WagonDelivery": "01.10.2025 7:53:00",
+
+          "ProductShortName": "М100",
+
+          "WagonCategory": "М",
+
+          "RHNumber": "",
+
+          "LineNumber": "2"
+
+        },
+
+        {
+
+          "Wagon": 53958070,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 97381,
+
+          "FromUnder": "Мазут",
+
+          "Product": "М-100, 1,5%, малозольный, 25 С",
+
+          "WagonDelivery": "01.10.2025 7:53:00",
+
+          "ProductShortName": "М100",
+
+          "WagonCategory": "М",
+
+          "RHNumber": "",
+
+          "LineNumber": "3"
+
+        },
+
+        {
+
+          "Wagon": 51462166,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-1443-06",
+
+          "Mileage": 132838,
+
+          "FromUnder": "Мазут",
+
+          "Product": "М-100, 1,5%, малозольный, 25 С",
+
+          "WagonDelivery": "01.10.2025 7:53:00",
+
+          "ProductShortName": "М100",
+
+          "WagonCategory": "М",
+
+          "RHNumber": "",
+
+          "LineNumber": "4"
+
+        },
+
+        {
+
+          "Wagon": 57338428,
+
+          "LoadСapacity": 68,
+
+          "Model": "15-740-02",
+
+          "Mileage": 56118,
+
+          "FromUnder": "Мазут",
+
+          "Product": "М-100, 1,5%, малозольный, 25 С",
+
+          "WagonDelivery": "01.10.2025 7:53:00",
+
+          "ProductShortName": "М100",
+
+          "WagonCategory": "М",
+
+          "RHNumber": "",
+
+          "LineNumber": "5"
+
+        },
+
+        {
+
+          "Wagon": 51321495,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 20393,
+
+          "FromUnder": "Мазут",
+
+          "Product": "М-100, 1,5%, малозольный, 25 С",
+
+          "WagonDelivery": "01.10.2025 7:53:00",
+
+          "ProductShortName": "М100",
+
+          "WagonCategory": "М",
+
+          "RHNumber": "",
+
+          "LineNumber": "6"
+
+        },
+
+        {
+
+          "Wagon": 51578342,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 90764,
+
+          "FromUnder": "Мазут",
+
+          "Product": "М-100, 1,5%, малозольный, 25 С",
+
+          "WagonDelivery": "01.10.2025 7:53:00",
+
+          "ProductShortName": "М100",
+
+          "WagonCategory": "М",
+
+          "RHNumber": "",
+
+          "LineNumber": "7"
+
+        },
+
+        {
+
+          "Wagon": 51451847,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-1443-06",
+
+          "Mileage": 93374,
+
+          "FromUnder": "Мазут",
+
+          "Product": "М-100, 1,5%, малозольный, 25 С",
+
+          "WagonDelivery": "01.10.2025 7:53:00",
+
+          "ProductShortName": "М100",
+
+          "WagonCategory": "М",
+
+          "RHNumber": "",
+
+          "LineNumber": "8"
+
+        },
+
+        {
+
+          "Wagon": 53966818,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 133032,
+
+          "FromUnder": "Мазут",
+
+          "Product": "М-100, 1,5%, малозольный, 25 С",
+
+          "WagonDelivery": "01.10.2025 7:53:00",
+
+          "ProductShortName": "М100",
+
+          "WagonCategory": "М",
+
+          "RHNumber": "",
+
+          "LineNumber": "9"
+
+        },
+
+        {
+
+          "Wagon": 50779313,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-5103",
+
+          "Mileage": 114308,
+
+          "FromUnder": "Мазут",
+
+          "Product": "М-100, 1,5%, малозольный, 25 С",
+
+          "WagonDelivery": "01.10.2025 7:53:00",
+
+          "ProductShortName": "М100",
+
+          "WagonCategory": "М",
+
+          "RHNumber": "",
+
+          "LineNumber": "10"
+
+        },
+
+        {
+
+          "Wagon": 53999066,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 86770,
+
+          "FromUnder": "Мазут",
+
+          "Product": "М-100, 1,5%, малозольный, 25 С",
+
+          "WagonDelivery": "01.10.2025 7:53:00",
+
+          "ProductShortName": "М100",
+
+          "WagonCategory": "М",
+
+          "RHNumber": "",
+
+          "LineNumber": "11"
+
+        },
+
+        {
+
+          "Wagon": 51045995,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 74554,
+
+          "FromUnder": "Мазут",
+
+          "Product": "М-100, 1,5%, малозольный, 25 С",
+
+          "WagonDelivery": "01.10.2025 7:53:00",
+
+          "ProductShortName": "М100",
+
+          "WagonCategory": "М",
+
+          "RHNumber": "",
+
+          "LineNumber": "12"
+
+        }
+
+      ]
+
+    },
+
+    {
+
+      "Track": 5,
+
+      "Period": "01.10.2025 0:00:00",
+
+      "Delivery": 3,
+
+      "DeliveryTime": "01.01.0001 7:53:00",
+
+      "OperationStatus": "Налив",
+
+      "InspectionEnd": "01.10.2025 8:23:00",
+
+      "LoadingNotice": "01.10.2025 8:28:00",
+
+      "LoadingEnd": "01.10.2025 0:00:00",
+
+      "SealingEnd": "01.10.2025 0:00:00",
+
+      "LabData": "01.10.2025 0:00:00",
+
+      "NotificationIssue": "01.01.0001 0:00:00",
+
+      "ReleasePermission": "01.10.2025 0:00:00",
+
+      "OperationCompletion": "01.10.2025 0:00:00",
+
+      "WagonRemoval": "01.10.2025 0:00:00",
+
+      "Wagons": [
+
+        {
+
+          "Wagon": 51524155,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 665,
+
+          "FromUnder": "Мазут",
+
+          "Product": "М-100, 1,5%, малозольный, 25 С",
+
+          "WagonDelivery": "01.10.2025 7:53:00",
+
+          "ProductShortName": "М100",
+
+          "WagonCategory": "М",
+
+          "RHNumber": "",
+
+          "LineNumber": "1"
+
+        },
+
+        {
+
+          "Wagon": 53958120,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 87221,
+
+          "FromUnder": "Мазут",
+
+          "Product": "М-100, 1,5%, малозольный, 25 С",
+
+          "WagonDelivery": "01.10.2025 7:53:00",
+
+          "ProductShortName": "М100",
+
+          "WagonCategory": "М",
+
+          "RHNumber": "",
+
+          "LineNumber": "2"
+
+        },
+
+        {
+
+          "Wagon": 51465425,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-1443-06",
+
+          "Mileage": 139025,
+
+          "FromUnder": "Мазут",
+
+          "Product": "М-100, 1,5%, малозольный, 25 С",
+
+          "WagonDelivery": "01.10.2025 7:53:00",
+
+          "ProductShortName": "М100",
+
+          "WagonCategory": "М",
+
+          "RHNumber": "",
+
+          "LineNumber": "3"
+
+        },
+
+        {
+
+          "Wagon": 51717072,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 61216,
+
+          "FromUnder": "Мазут",
+
+          "Product": "М-100, 1,5%, малозольный, 25 С",
+
+          "WagonDelivery": "01.10.2025 7:53:00",
+
+          "ProductShortName": "М100",
+
+          "WagonCategory": "М",
+
+          "RHNumber": "",
+
+          "LineNumber": "4"
+
+        },
+
+        {
+
+          "Wagon": 53999470,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 72107,
+
+          "FromUnder": "Мазут",
+
+          "Product": "М-100, 1,5%, малозольный, 25 С",
+
+          "WagonDelivery": "01.10.2025 7:53:00",
+
+          "ProductShortName": "М100",
+
+          "WagonCategory": "М",
+
+          "RHNumber": "",
+
+          "LineNumber": "5"
+
+        },
+
+        {
+
+          "Wagon": 50774108,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-150",
+
+          "Mileage": 72593,
+
+          "FromUnder": "Мазут",
+
+          "Product": "М-100, 1,5%, малозольный, 25 С",
+
+          "WagonDelivery": "01.10.2025 7:53:00",
+
+          "ProductShortName": "М100",
+
+          "WagonCategory": "М",
+
+          "RHNumber": "",
+
+          "LineNumber": "6"
+
+        },
+
+        {
+
+          "Wagon": 51195493,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-740",
+
+          "Mileage": 116984,
+
+          "FromUnder": "Мазут",
+
+          "Product": "М-100, 1,5%, малозольный, 25 С",
+
+          "WagonDelivery": "01.10.2025 7:53:00",
+
+          "ProductShortName": "М100",
+
+          "WagonCategory": "М",
+
+          "RHNumber": "",
+
+          "LineNumber": "7"
+
+        },
+
+        {
+
+          "Wagon": 51549723,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-1443-06",
+
+          "Mileage": 580000,
+
+          "FromUnder": "Мазут",
+
+          "Product": "М-100, 1,5%, малозольный, 25 С",
+
+          "WagonDelivery": "01.10.2025 7:53:00",
+
+          "ProductShortName": "М100",
+
+          "WagonCategory": "М",
+
+          "RHNumber": "",
+
+          "LineNumber": "8"
+
+        },
+
+        {
+
+          "Wagon": 53999553,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 91096,
+
+          "FromUnder": "Мазут",
+
+          "Product": "М-100, 1,5%, малозольный, 25 С",
+
+          "WagonDelivery": "01.10.2025 7:53:00",
+
+          "ProductShortName": "М100",
+
+          "WagonCategory": "М",
+
+          "RHNumber": "",
+
+          "LineNumber": "9"
+
+        },
+
+        {
+
+          "Wagon": 51461762,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-1443-06",
+
+          "Mileage": 143740,
+
+          "FromUnder": "Мазут",
+
+          "Product": "М-100, 1,5%, малозольный, 25 С",
+
+          "WagonDelivery": "01.10.2025 7:53:00",
+
+          "ProductShortName": "М100",
+
+          "WagonCategory": "М",
+
+          "RHNumber": "",
+
+          "LineNumber": "10"
+
+        },
+
+        {
+
+          "Wagon": 51466126,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-1443-06",
+
+          "Mileage": 136719,
+
+          "FromUnder": "ТНТ",
+
+          "Product": "М-100, 1,5%, малозольный, 25 С",
+
+          "WagonDelivery": "01.10.2025 7:53:00",
+
+          "ProductShortName": "М100",
+
+          "WagonCategory": "М",
+
+          "RHNumber": "",
+
+          "LineNumber": "11"
+
+        },
+
+        {
+
+          "Wagon": 53914180,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 81583,
+
+          "FromUnder": "ТНТ",
+
+          "Product": "М-100, 1,5%, малозольный, 25 С",
+
+          "WagonDelivery": "01.10.2025 7:53:00",
+
+          "ProductShortName": "М100",
+
+          "WagonCategory": "М",
+
+          "RHNumber": "",
+
+          "LineNumber": "12"
+
+        }
+
+      ]
+
+    },
+
+    {
+
+      "Track": 8,
+
+      "Period": "01.10.2025 0:00:00",
+
+      "Delivery": 2,
+
+      "DeliveryTime": "01.01.0001 7:05:00",
+
+      "OperationStatus": "Пломбировка",
+
+      "InspectionEnd": "01.10.2025 7:40:00",
+
+      "LoadingNotice": "01.10.2025 7:45:00",
+
+      "LoadingEnd": "01.10.2025 10:45:00",
+
+      "SealingEnd": "01.10.2025 0:00:00",
+
+      "LabData": "01.10.2025 0:00:00",
+
+      "NotificationIssue": "01.01.0001 0:00:00",
+
+      "ReleasePermission": "01.10.2025 0:00:00",
+
+      "OperationCompletion": "01.10.2025 0:00:00",
+
+      "WagonRemoval": "01.10.2025 0:00:00",
+
+      "Wagons": [
+
+        {
+
+          "Wagon": 50181239,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-150-04",
+
+          "Mileage": 120804,
+
+          "FromUnder": "Промытый",
+
+          "Product": "Регуляр Евро-92-К5 ",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "Б92",
+
+          "WagonCategory": "Б",
+
+          "RHNumber": "",
+
+          "LineNumber": "1"
+
+        },
+
+        {
+
+          "Wagon": 51816601,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-150-04",
+
+          "Mileage": 0,
+
+          "FromUnder": "Диз. т-во",
+
+          "Product": "ДТ-Л-К5 (ГОСТ 2005)",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "ЛК5",
+
+          "WagonCategory": "К5",
+
+          "RHNumber": "",
+
+          "LineNumber": "2"
+
+        },
+
+        {
+
+          "Wagon": 51593507,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 107253,
+
+          "FromUnder": "Диз. т-во",
+
+          "Product": "ДТ-Л-К5 (ГОСТ 2005)",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "ЛК5",
+
+          "WagonCategory": "К5",
+
+          "RHNumber": "",
+
+          "LineNumber": "3"
+
+        },
+
+        {
+
+          "Wagon": 51465961,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-1443-06",
+
+          "Mileage": 49122,
+
+          "FromUnder": "Диз. т-во",
+
+          "Product": "ДТ-Л-К5 (ГОСТ 2005)",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "ЛК5",
+
+          "WagonCategory": "К5",
+
+          "RHNumber": "",
+
+          "LineNumber": "4"
+
+        },
+
+        {
+
+          "Wagon": 51465953,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-1443-06",
+
+          "Mileage": 64202,
+
+          "FromUnder": "Диз. т-во",
+
+          "Product": "ДТ-Л-К5 (ГОСТ 2005)",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "ЛК5",
+
+          "WagonCategory": "К5",
+
+          "RHNumber": "",
+
+          "LineNumber": "5"
+
+        },
+
+        {
+
+          "Wagon": 51523850,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 102231,
+
+          "FromUnder": "Диз. т-во",
+
+          "Product": "ДТ-Л-К5 (ГОСТ 2005)",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "ЛК5",
+
+          "WagonCategory": "К5",
+
+          "RHNumber": "",
+
+          "LineNumber": "6"
+
+        },
+
+        {
+
+          "Wagon": 51549368,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-1443-06",
+
+          "Mileage": 101962,
+
+          "FromUnder": "Диз. т-во",
+
+          "Product": "ДТ-Л-К5 (ГОСТ 2005)",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "ЛК5",
+
+          "WagonCategory": "К5",
+
+          "RHNumber": "",
+
+          "LineNumber": "7"
+
+        },
+
+        {
+
+          "Wagon": 51716751,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 77088,
+
+          "FromUnder": "Диз. т-во",
+
+          "Product": "ДТ-Л-К5 (ГОСТ 2005)",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "ЛК5",
+
+          "WagonCategory": "К5",
+
+          "RHNumber": "",
+
+          "LineNumber": "8"
+
+        },
+
+        {
+
+          "Wagon": 51716975,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 69642,
+
+          "FromUnder": "Диз. т-во",
+
+          "Product": "ДТ-Л-К5 (ГОСТ 2005)",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "ЛК5",
+
+          "WagonCategory": "К5",
+
+          "RHNumber": "",
+
+          "LineNumber": "9"
+
+        },
+
+        {
+
+          "Wagon": 51785269,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-1443-06",
+
+          "Mileage": 104511,
+
+          "FromUnder": "Диз. т-во",
+
+          "Product": "ДТ-Л-К5 (ГОСТ 2005)",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "ЛК5",
+
+          "WagonCategory": "К5",
+
+          "RHNumber": "",
+
+          "LineNumber": "10"
+
+        },
+
+        {
+
+          "Wagon": 57372724,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-1547-03",
+
+          "Mileage": 0,
+
+          "FromUnder": "Диз. т-во",
+
+          "Product": "ДТ-Л-К5 (ГОСТ 2005)",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "ЛК5",
+
+          "WagonCategory": "К5",
+
+          "RHNumber": "",
+
+          "LineNumber": "11"
+
+        },
+
+        {
+
+          "Wagon": 73683088,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-150-04",
+
+          "Mileage": 117420,
+
+          "FromUnder": "Диз. т-во",
+
+          "Product": "ДТ-Л-К5 (ГОСТ 2005)",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "ЛК5",
+
+          "WagonCategory": "К5",
+
+          "RHNumber": "",
+
+          "LineNumber": "12"
+
+        },
+
+        {
+
+          "Wagon": 50452481,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-1547-03",
+
+          "Mileage": 0,
+
+          "FromUnder": "Диз. т-во",
+
+          "Product": "ДТ-Л-К5 (ГОСТ 2005)",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "ЛК5",
+
+          "WagonCategory": "К5",
+
+          "RHNumber": "",
+
+          "LineNumber": "13"
+
+        },
+
+        {
+
+          "Wagon": 54050786,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-1213",
+
+          "Mileage": 0,
+
+          "FromUnder": "Диз. т-во",
+
+          "Product": "ДТ-Л-К5 (ГОСТ 2005)",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "ЛК5",
+
+          "WagonCategory": "К5",
+
+          "RHNumber": "",
+
+          "LineNumber": "14"
+
+        },
+
+        {
+
+          "Wagon": 50013622,
+
+          "LoadСapacity": 65,
+
+          "Model": "15-1547-03",
+
+          "Mileage": 83252,
+
+          "FromUnder": "Диз. т-во",
+
+          "Product": "ДТ-Л-К5 (ГОСТ 2005)",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "ЛК5",
+
+          "WagonCategory": "К5",
+
+          "RHNumber": "",
+
+          "LineNumber": "15"
+
+        },
+
+        {
+
+          "Wagon": 51567469,
+
+          "LoadСapacity": 65,
+
+          "Model": "15-1547-03",
+
+          "Mileage": 28634,
+
+          "FromUnder": "Диз. т-во",
+
+          "Product": "ДТ-Л-К5 (ГОСТ 2005)",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "ЛК5",
+
+          "WagonCategory": "К5",
+
+          "RHNumber": "",
+
+          "LineNumber": "16"
+
+        },
+
+        {
+
+          "Wagon": 54784541,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-1547-03",
+
+          "Mileage": 23955,
+
+          "FromUnder": "Диз. т-во",
+
+          "Product": "ДТ-Л-К5 (ГОСТ 2005)",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "ЛК5",
+
+          "WagonCategory": "К5",
+
+          "RHNumber": "",
+
+          "LineNumber": "17"
+
+        },
+
+        {
+
+          "Wagon": 73060659,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-150-04",
+
+          "Mileage": 127375,
+
+          "FromUnder": "Диз. т-во",
+
+          "Product": "ДТ-Л-К5 (ГОСТ 2005)",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "ЛК5",
+
+          "WagonCategory": "К5",
+
+          "RHNumber": "",
+
+          "LineNumber": "18"
+
+        },
+
+        {
+
+          "Wagon": 54882337,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-1547-03",
+
+          "Mileage": 44266,
+
+          "FromUnder": "Диз. т-во",
+
+          "Product": "ДТ-Л-К5 (ГОСТ 2005)",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "ЛК5",
+
+          "WagonCategory": "К5",
+
+          "RHNumber": "",
+
+          "LineNumber": "19"
+
+        },
+
+        {
+
+          "Wagon": 50988401,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-9104",
+
+          "Mileage": 112869,
+
+          "FromUnder": "Диз. т-во",
+
+          "Product": "ДТ-Л-К5 (ГОСТ 2005)",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "ЛК5",
+
+          "WagonCategory": "К5",
+
+          "RHNumber": "",
+
+          "LineNumber": "20"
+
+        },
+
+        {
+
+          "Wagon": 70711742,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-1566-06",
+
+          "Mileage": 29688,
+
+          "FromUnder": "Диз. т-во",
+
+          "Product": "ДТ-Л-К5 (ГОСТ 2005)",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "ЛК5",
+
+          "WagonCategory": "К5",
+
+          "RHNumber": "",
+
+          "LineNumber": "21"
+
+        },
+
+        {
+
+          "Wagon": 51531572,
+
+          "LoadСapacity": 65,
+
+          "Model": "15-1547-03",
+
+          "Mileage": 30634,
+
+          "FromUnder": "Диз. т-во",
+
+          "Product": "ДТ-Л-К5 (ГОСТ 2005)",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "ЛК5",
+
+          "WagonCategory": "К5",
+
+          "RHNumber": "",
+
+          "LineNumber": "22"
+
+        }
+
+      ]
+
+    },
+
+    {
+
+      "Track": 9,
+
+      "Period": "01.10.2025 0:00:00",
+
+      "Delivery": 2,
+
+      "DeliveryTime": "01.01.0001 7:05:00",
+
+      "OperationStatus": "Пломбировка",
+
+      "InspectionEnd": "01.10.2025 7:40:00",
+
+      "LoadingNotice": "01.10.2025 7:45:00",
+
+      "LoadingEnd": "01.10.2025 10:45:00",
+
+      "SealingEnd": "01.10.2025 0:00:00",
+
+      "LabData": "01.10.2025 0:00:00",
+
+      "NotificationIssue": "01.01.0001 0:00:00",
+
+      "ReleasePermission": "01.10.2025 0:00:00",
+
+      "OperationCompletion": "01.10.2025 0:00:00",
+
+      "WagonRemoval": "01.10.2025 0:00:00",
+
+      "Wagons": [
+
+        {
+
+          "Wagon": 53878815,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-5103-07",
+
+          "Mileage": 130880,
+
+          "FromUnder": "БГС",
+
+          "Product": "БГС-Л",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "БГС",
+
+          "WagonCategory": "Н",
+
+          "RHNumber": "",
+
+          "LineNumber": "1"
+
+        },
+
+        {
+
+          "Wagon": 51774917,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-1213",
+
+          "Mileage": 19317,
+
+          "FromUnder": "БГС",
+
+          "Product": "БГС-Л",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "БГС",
+
+          "WagonCategory": "Н",
+
+          "RHNumber": "",
+
+          "LineNumber": "2"
+
+        },
+
+        {
+
+          "Wagon": 51733129,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 107434,
+
+          "FromUnder": "БГС",
+
+          "Product": "БГС-Л",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "БГС",
+
+          "WagonCategory": "Н",
+
+          "RHNumber": "",
+
+          "LineNumber": "3"
+
+        },
+
+        {
+
+          "Wagon": 51716793,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 69035,
+
+          "FromUnder": "БГС",
+
+          "Product": "БГС-Л",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "БГС",
+
+          "WagonCategory": "Н",
+
+          "RHNumber": "",
+
+          "LineNumber": "4"
+
+        },
+
+        {
+
+          "Wagon": 53959060,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 112418,
+
+          "FromUnder": "БГС",
+
+          "Product": "БГС-Л",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "БГС",
+
+          "WagonCategory": "Н",
+
+          "RHNumber": "",
+
+          "LineNumber": "5"
+
+        },
+
+        {
+
+          "Wagon": 76900992,
+
+          "LoadСapacity": 73.3,
+
+          "Model": "15-9993",
+
+          "Mileage": 9434,
+
+          "FromUnder": "БГС",
+
+          "Product": "БГС-Л",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "БГС",
+
+          "WagonCategory": "Н",
+
+          "RHNumber": "",
+
+          "LineNumber": "6"
+
+        },
+
+        {
+
+          "Wagon": 51548782,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-1443-06",
+
+          "Mileage": 90962,
+
+          "FromUnder": "БГС",
+
+          "Product": "БГС-Л",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "БГС",
+
+          "WagonCategory": "Н",
+
+          "RHNumber": "",
+
+          "LineNumber": "7"
+
+        },
+
+        {
+
+          "Wagon": 53999041,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 109487,
+
+          "FromUnder": "БГС",
+
+          "Product": "БГС-Л",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "БГС",
+
+          "WagonCategory": "Н",
+
+          "RHNumber": "",
+
+          "LineNumber": "8"
+
+        },
+
+        {
+
+          "Wagon": 51451318,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-1443-06",
+
+          "Mileage": 21545,
+
+          "FromUnder": "БГС",
+
+          "Product": "БГС-Л",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "БГС",
+
+          "WagonCategory": "Н",
+
+          "RHNumber": "",
+
+          "LineNumber": "9"
+
+        },
+
+        {
+
+          "Wagon": 53937348,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 102099,
+
+          "FromUnder": "БГС",
+
+          "Product": "БГС-Л",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "БГС",
+
+          "WagonCategory": "Н",
+
+          "RHNumber": "",
+
+          "LineNumber": "10"
+
+        },
+
+        {
+
+          "Wagon": 51732766,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 67013,
+
+          "FromUnder": "БГС",
+
+          "Product": "БГС-Л",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "БГС",
+
+          "WagonCategory": "Н",
+
+          "RHNumber": "",
+
+          "LineNumber": "11"
+
+        },
+
+        {
+
+          "Wagon": 53999413,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 82043,
+
+          "FromUnder": "БГС",
+
+          "Product": "БГС-Л",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "БГС",
+
+          "WagonCategory": "Н",
+
+          "RHNumber": "",
+
+          "LineNumber": "12"
+
+        },
+
+        {
+
+          "Wagon": 51541365,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 84942,
+
+          "FromUnder": "БГС",
+
+          "Product": "БГС-Л",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "БГС",
+
+          "WagonCategory": "Н",
+
+          "RHNumber": "",
+
+          "LineNumber": "13"
+
+        },
+
+        {
+
+          "Wagon": 57313488,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-1547-03",
+
+          "Mileage": 101098,
+
+          "FromUnder": "БГС",
+
+          "Product": "БГС-Л",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "БГС",
+
+          "WagonCategory": "Н",
+
+          "RHNumber": "",
+
+          "LineNumber": "14"
+
+        },
+
+        {
+
+          "Wagon": 51864049,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-1547-03",
+
+          "Mileage": 79612,
+
+          "FromUnder": "Диз. т-во К-5",
+
+          "Product": "БГС-Л",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "БГС",
+
+          "WagonCategory": "Н",
+
+          "RHNumber": "",
+
+          "LineNumber": "15"
+
+        },
+
+        {
+
+          "Wagon": 51382513,
+
+          "LoadСapacity": 65,
+
+          "Model": "15-1547-03",
+
+          "Mileage": 79032,
+
+          "FromUnder": "Диз. т-во К-5",
+
+          "Product": "БГС-Л",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "БГС",
+
+          "WagonCategory": "Н",
+
+          "RHNumber": "",
+
+          "LineNumber": "16"
+
+        },
+
+        {
+
+          "Wagon": 53957783,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 60689,
+
+          "FromUnder": "Диз. т-во К-5",
+
+          "Product": "БГС-Л",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "БГС",
+
+          "WagonCategory": "Н",
+
+          "RHNumber": "",
+
+          "LineNumber": "17"
+
+        },
+
+        {
+
+          "Wagon": 57044943,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-1547-03",
+
+          "Mileage": 121530,
+
+          "FromUnder": "БГС",
+
+          "Product": "БГС-Л",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "БГС",
+
+          "WagonCategory": "Н",
+
+          "RHNumber": "",
+
+          "LineNumber": "18"
+
+        },
+
+        {
+
+          "Wagon": 73144917,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-150-04",
+
+          "Mileage": 176481,
+
+          "FromUnder": "Диз. т-во К-5",
+
+          "Product": "БГС-Л",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "БГС",
+
+          "WagonCategory": "Н",
+
+          "RHNumber": "",
+
+          "LineNumber": "19"
+
+        },
+
+        {
+
+          "Wagon": 53958021,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-289",
+
+          "Mileage": 103011,
+
+          "FromUnder": "Диз. т-во К-5",
+
+          "Product": "БГС-Л",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "БГС",
+
+          "WagonCategory": "Н",
+
+          "RHNumber": "",
+
+          "LineNumber": "20"
+
+        },
+
+        {
+
+          "Wagon": 51747152,
+
+          "LoadСapacity": 68,
+
+          "Model": "15-957",
+
+          "Mileage": 56137,
+
+          "FromUnder": "Диз. т-во К-5",
+
+          "Product": "БГС-Л",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "БГС",
+
+          "WagonCategory": "Н",
+
+          "RHNumber": "",
+
+          "LineNumber": "21"
+
+        },
+
+        {
+
+          "Wagon": 57542490,
+
+          "LoadСapacity": 66,
+
+          "Model": "15-150-04",
+
+          "Mileage": 115745,
+
+          "FromUnder": "Промытый",
+
+          "Product": "Регуляр Евро-92-К5 ",
+
+          "WagonDelivery": "01.10.2025 7:05:00",
+
+          "ProductShortName": "Б92",
+
+          "WagonCategory": "Б",
+
+          "RHNumber": "",
+
+          "LineNumber": "22"
+
+        }
+
+      ]
+
+    }
+
+  ]
+
+}

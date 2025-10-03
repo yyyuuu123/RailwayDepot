@@ -40,24 +40,24 @@
         <div class="track-title-left">
             <h3>Тупик @t.Number</h3>
             <div class="badge">@t.Wagons.Count вагонов</div>
+
+            <div class="product-chips">
+                @{
+                    var productStat = t.Wagons
+                    .GroupBy(w => w.Product)
+                    .Select(g => new { Product = g.Key, Count = g.Count() })
+                    .OrderByDescending(x => x.Count)
+                    .ToList();
+                }
+                @foreach (var item in productStat)
+                {
+                    <span class="chip @DetermineFuelClass(item.Product)">
+                        @item.Product <sup>@item.Count</sup>
+                    </span>
+                }
+            </div>
         </div>
 
-        <div class="product-chips">
-            @{
-                var productStat = t.Wagons
-            .GroupBy(w => w.Product)
-            .Select(g => new { Product = g.Key, Count = g.Count() })
-            .OrderByDescending(x => x.Count)
-            .ToList();
-            }
-        </div>
-
-        <div class="product-chips">
-            @foreach (var item in productStat)
-            {
-                <span class="chip @DetermineFuelClass(item.Product)">@item.Product - <sup>@item.Count</sup></span>
-            }
-        </div>
 
 
 
@@ -73,17 +73,17 @@
                     data-label="Налив">
                     <span>@(Has(inl) ? inl : "⏳")</span>
                 </li>
-                <li class="status-item @(Has(sl)  ? "ok" : "waiting") @(actualLastField=="LoadingEnd"   ? "last-filled" : "")"
+                <li class="status-item @(Has(sl) ? "ok" : "waiting") @(actualLastField == "LoadingEnd" ? "last-filled" : "")"
                     data-label="Замеры">
                     <span>@(Has(sl) ? sl : "⏳")</span>
                 </li>
-                <li class="status-item @(Has(inl) ? "ok" : "waiting") @(actualLastField=="LoadingNotice"? "last-filled" : "")"
+                <li class="status-item @(Has(nl) ? "ok" : "waiting") @(actualLastField == "LoadingNotice" ? "last-filled" : "")"
                     data-label="Уведомление">
-                    <span>@(Has(inl) ? inl : "⏳")</span>
+                    <span>@(Has(nl) ? nl : "⏳")</span>
                 </li>
-                <li class="status-item @(Has(ml)  ? "ok" : "waiting") @(actualLastField=="SealingEnd"   ? "last-filled" : "")"
+                <li class="status-item @(Has(nl) ? "ok" : "waiting") @(actualLastField == "SealingEnd" ? "last-filled" : "")"
                     data-label="Памятка">
-                    <span>@(Has(ml) ? ml : "⏳")</span>
+                    <span>@(Has(nl) ? nl : "⏳")</span>
                 </li>
                 <li class="status-item @(Has(wr)  ? "ok" : "waiting") @(actualLastField=="WagonRemoval" ? "last-filled" : "")"
                     data-label="Снятие">
@@ -101,14 +101,14 @@
                 <li class="status-item @(Has(inl) ? "ok" : "waiting") @(actualLastField=="InspectionEnd" ? "last-filled" : "")">
                     ⛽ Налив: @(Has(inl) ? inl : "⏳ Ожидаем данные")
                 </li>
-                <li class="status-item @(Has(ml)  ? "ok" : "waiting") @(actualLastField=="LoadingEnd"   ? "last-filled" : "")">
+                <li class="status-item @(Has(sl) ? "ok" : "waiting") @(actualLastField == "LoadingEnd" ? "last-filled" : "")">
                     ⏱ Замеры: @(Has(sl) ? sl : "⏳ Ожидаем данные")
                 </li>
                 <li class="status-item @(Has(nl)  ? "ok" : "waiting") @(actualLastField=="LoadingNotice"? "last-filled" : "")">
-                    🔔 Уведомление: @(Has(ml) ? ml : "⏳ Ожидаем данные")
+                    🔔 Уведомление: @(Has(nl) ? nl : "⏳ Ожидаем данные")
                 </li>
                 <li class="status-item @(Has(sl)  ? "ok" : "waiting") @(actualLastField=="SealingEnd"   ? "last-filled" : "")">
-                    📑 Памятка: @(Has(ml) ? ml : "⏳ Ожидаем данные")
+                    📑 Памятка: @(Has(sl) ? sl : "⏳ Ожидаем данные")
                 </li>
                 <li class="status-item @(Has(wr)  ? "ok" : "waiting") @(actualLastField=="WagonRemoval" ? "last-filled" : "")">
                     🚛 Снятие: @(Has(wr) ? wr : "⏳ Ожидаем данные")
