@@ -1,7 +1,11 @@
-﻿@model List<RailwayDepot.ViewModels.TrackViewModel>
+@model List<RailwayDepot.ViewModels.TrackViewModel>
 @using RailwayDepot.Helpers
 @{
     Layout = null;
+    var track8 = Model.FirstOrDefault(t => t.Number == 8);
+    var track9 = Model.FirstOrDefault(t => t.Number == 9);
+    var track4 = Model.FirstOrDefault(t => t.Number == 4);
+    var track5 = Model.FirstOrDefault(t => t.Number == 5);
 }
 
 <!DOCTYPE html>
@@ -10,67 +14,157 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Мониторинг налива</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,900&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="~/css/monitor.css" asp-append-version="true" />
 </head>
 <body data-theme="light">
-    <!-- ========== ПАНЕЛЬ ОБНОВЛЕНИЯ: часы + индикатор ========== -->
-    <div class="update-bar">
-        <span class="update-label">Обновлено</span>
-        <span class="digital-clock" id="updateClock">--:--</span>
-        <span class="update-indicator" id="updateIndicator"></span>
-    </div>
 
-    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Переключить тему">🌙</button>
+    <nav class="top-nav" id="topNav">
+        <div class="nav-left">
+            <div class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                    <rect width="28" height="28" rx="7" fill="url(#logoGrad)"/>
+                    <path d="M7 18L14 8l7 10H7z" fill="#fff" opacity=".9"/>
+                    <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="28" y2="28"><stop stop-color="#6247a6"/><stop offset="1" stop-color="#8b6fd4"/></linearGradient></defs>
+                </svg>
+            </div>
+            <div class="nav-title">
+                <span class="nav-title-main">Мониторинг налива</span>
+                <span class="nav-title-sub">Депо · Реальное время</span>
+            </div>
+        </div>
+        <div class="nav-center">
+            <div class="nav-clock-pill" id="clockPill">
+                <span class="update-label">Обновлено</span>
+                <span class="digital-clock" id="updateClock">--<span class="clock-blink">:</span>--</span>
+                <svg class="pill-ring" id="pillRing" viewBox="0 0 100 30" preserveAspectRatio="none">
+                    <rect class="ring-track" x="1" y="1" width="98" height="28" rx="14" fill="none" stroke-width="1.5"/>
+                    <rect id="countdownRing" x="1" y="1" width="98" height="28" rx="14" fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </div>
+        <div class="nav-right">
+            <button class="theme-toggle" onclick="toggleFullscreen()" title="Полный экран (F)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+            </button>
+            <button class="theme-toggle" onclick="toggleTheme()" title="Тема (D)">
+                <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+        </div>
+    </nav>
 
     <div class="container">
-        @foreach (var track in Model.OrderBy(t => t.Number == 8 ? 0 : t.Number == 9 ? 1 : t.Number == 4 ? 2 : t.Number == 5 ? 3 : 4))
+        @* ===== ТУПИК 8 (полная ширина) ===== *@
+        @if (track8 != null)
         {
-            var (lastField, lastValue) = TrackUiHelper.GetLastFilledStep(track);
+            var (lf8, lv8) = TrackUiHelper.GetLastFilledStep(track8);
+            <div class="track-row t8">
+                <div class="track-card">
+                    @await Html.PartialAsync("_TrackHeader", (track8, lf8))
+                    <div class="wagons-container" style="--cols:@track8.Wagons.Count">
+                        @{ int i8 = 0; }
+                        @foreach (var w in track8.Wagons)
+                        {
+                            <div class="wagon-stagger" style="--i:@i8"><partial name="_WagonCard" model="w" /></div>
+                            i8++;
+                        }
+                    </div>
+                </div>
+            </div>
+        }
 
-           
-            
-            
-            // класс тупика для CSS-переменной ширины вагона
-            string trackCls = track.Number switch
-            {
-                4 => "t4",
-                5 => "t5",
-                8 => "t8",
-                9 => "t9",
-                _ => ""
-            };
+        @* ===== ТУПИК 9 (полная ширина) ===== *@
+        @if (track9 != null)
+        {
+            var (lf9, lv9) = TrackUiHelper.GetLastFilledStep(track9);
+            <div class="track-row t9">
+                <div class="track-card">
+                    @await Html.PartialAsync("_TrackHeader", (track9, lf9))
+                    <div class="wagons-container" style="--cols:@track9.Wagons.Count">
+                        @{ int i9 = 0; }
+                        @foreach (var w in track9.Wagons)
+                        {
+                            <div class="wagon-stagger" style="--i:@i9"><partial name="_WagonCard" model="w" /></div>
+                            i9++;
+                        }
+                    </div>
+                </div>
+            </div>
+        }
 
-            @if (track.Number is 4 or 5)
-            {
-                <div class="inline-wrapper">
-                    <div class="track-row single-line @trackCls">
-                        <div class="track-card">
-                            @await Html.PartialAsync("_TrackHeader", (track, lastField))
-                            <div class="wagons-container" style="--cols:@track.Wagons.Count">
-                                @foreach (var w in track.Wagons)
-                                {
-                                    <partial name="_WagonCard" model="w" />
-                                }
+        @* ===== НИЖНЯЯ СЕКЦИЯ: тупики 4/5 слева + таблицы справа ===== *@
+        <div class="bottom-section">
+            <div class="tracks-left">
+                @if (track4 != null)
+                {
+                    var (lf4, lv4) = TrackUiHelper.GetLastFilledStep(track4);
+                    <div class="inline-wrapper">
+                        <div class="track-row single-line t4">
+                            <div class="track-card">
+                                @await Html.PartialAsync("_TrackHeader", (track4, lf4))
+                                <div class="wagons-container" style="--cols:@track4.Wagons.Count">
+                                    @{ int i4 = 0; }
+                                    @foreach (var w in track4.Wagons)
+                                    {
+                                        <div class="wagon-stagger" style="--i:@i4"><partial name="_WagonCard" model="w" /></div>
+                                        i4++;
+                                    }
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            }
-            else
-            {
-                <div class="track-row @trackCls">
-                    <div class="track-card">
-                        @await Html.PartialAsync("_TrackHeader", (track, lastField))
-                        <div class="wagons-container" style="--cols:@track.Wagons.Count">
-                            @foreach (var w in track.Wagons)
-                            {
-                                <partial name="_WagonCard" model="w" />
-                            }
-                        </div>
+
+                    <div class="inline-wrapper">
+                        @if (track5 != null)
+                        {
+                            var (lf5, lv5) = TrackUiHelper.GetLastFilledStep(track5);
+                            <div class="track-row single-line t5">
+                                <div class="track-card">
+                                    @await Html.PartialAsync("_TrackHeader", (track5, lf5))
+                                    <div class="wagons-container" style="--cols:@track5.Wagons.Count">
+                                        @{ int i5 = 0; }
+                                        @foreach (var w in track5.Wagons)
+                                        {
+                                            <div class="wagon-stagger" style="--i:@i5"><partial name="_WagonCard" model="w" /></div>
+                                            i5++;
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
                     </div>
+                }
+            </div>
+
+            <div class="ops-stack">
+                <div class="ops-card" id="opsTable-8">
+                    <div class="ops-card-header"><span class="ops-track-badge">8</span> Тупик 8</div>
+                    <div class="ops-card-body"><div class="ops-table-empty">Загрузка...</div></div>
                 </div>
-            }
-        }
+                <div class="ops-card" id="opsTable-9">
+                    <div class="ops-card-header"><span class="ops-track-badge">9</span> Тупик 9</div>
+                    <div class="ops-card-body"><div class="ops-table-empty">Загрузка...</div></div>
+                </div>
+                <div class="ops-card" id="opsTable-4">
+                    <div class="ops-card-header"><span class="ops-track-badge t45">4</span> Тупик 4</div>
+                    <div class="ops-card-body"><div class="ops-table-empty">Загрузка...</div></div>
+                </div>
+                <div class="ops-card" id="opsTable-5">
+                    <div class="ops-card-header"><span class="ops-track-badge t45">5</span> Тупик 5</div>
+                    <div class="ops-card-body"><div class="ops-table-empty">Загрузка...</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="search-overlay" id="searchOverlay" onclick="if(event.target===this)closeSearch()">
+        <div class="search-box">
+            <input class="search-input" type="text" placeholder="Номер вагона..." oninput="searchWagon(this.value)" onkeydown="if(event.key==='Escape')closeSearch()" />
+            <div class="search-hint">Ctrl+K — поиск · Esc — закрыть</div>
+        </div>
     </div>
 
     <div class="tooltip" id="tooltip"></div>

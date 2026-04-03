@@ -1,14 +1,14 @@
-﻿using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using RailwayDepot.Data;
 using System.Globalization;
 using System.Net.Http.Headers;
 
-
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
 // Регистрация HttpClient и DepotApiService
 builder.Services.AddHttpClient<DepotApiService>();
 
@@ -19,18 +19,13 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 // Register fake repository
 builder.Services.AddTransient<ITrackRepository, FakeDepotRepository>();
 
-
-// Добавьте перед Build():
+// Локализация
 builder.Services.Configure<RequestLocalizationOptions>(options =>
 {
     options.DefaultRequestCulture = new RequestCulture("ru-RU");
-    options.SupportedCultures = new List<CultureInfo> { new("ru-RU") };
-    options.SupportedUICultures = new List<CultureInfo> { new("ru-RU") };
+    options.SupportedCultures = [new("ru-RU")];
+    options.SupportedUICultures = [new("ru-RU")];
 });
-
-
-
-
 
 var app = builder.Build();
 
@@ -42,7 +37,10 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.UseStaticFiles();
+
+// .NET 9: MapStaticAssets для оптимизированной раздачи статики (gzip, fingerprinting, caching)
+app.MapStaticAssets();
+
 app.UseRouting();
 app.UseAuthorization();
 

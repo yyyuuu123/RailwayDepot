@@ -1,54 +1,81 @@
-﻿@model List<RailwayDepot.ViewModels.TrackViewModel>
+@model IEnumerable<RailwayDepot.ViewModels.TrackViewModel>
 @using RailwayDepot.Helpers
-
 @{
-    Layout = null;
+    var list = Model.ToList();
+    var track8 = list.FirstOrDefault(t => t.Number == 8);
+    var track9 = list.FirstOrDefault(t => t.Number == 9);
+    var track4 = list.FirstOrDefault(t => t.Number == 4);
+    var track5 = list.FirstOrDefault(t => t.Number == 5);
 }
 
 <div class="container">
-    @foreach (var track in Model.OrderBy(t => t.Number == 8 ? 0 : t.Number == 9 ? 1 : t.Number == 4 ? 2 : t.Number == 5 ? 3 : 4))
+    @if (track8 != null)
     {
-        var (lastField, lastValue) = TrackUiHelper.GetLastFilledStep(track);
+        var (lf8, _) = TrackUiHelper.GetLastFilledStep(track8);
+        <div class="track-row t8">
+            <div class="track-card">
+                @await Html.PartialAsync("_TrackHeader", (track8, lf8))
+                <div class="wagons-container" style="--cols:@track8.Wagons.Count">
+                    @{ int i8 = 0; }
+                    @foreach (var w in track8.Wagons) { <div class="wagon-stagger" style="--i:@i8"><partial name="_WagonCard" model="w" /></div> i8++; }
+                </div>
+            </div>
+        </div>
+    }
 
-        // класс тупика для CSS-переменной ширины вагона
-        string trackCls = track.Number switch
-        {
-            4 => "t4",
-            5 => "t5",
-            8 => "t8",
-            9 => "t9",
-            _ => ""
-        };
+    @if (track9 != null)
+    {
+        var (lf9, _) = TrackUiHelper.GetLastFilledStep(track9);
+        <div class="track-row t9">
+            <div class="track-card">
+                @await Html.PartialAsync("_TrackHeader", (track9, lf9))
+                <div class="wagons-container" style="--cols:@track9.Wagons.Count">
+                    @{ int i9 = 0; }
+                    @foreach (var w in track9.Wagons) { <div class="wagon-stagger" style="--i:@i9"><partial name="_WagonCard" model="w" /></div> i9++; }
+                </div>
+            </div>
+        </div>
+    }
 
-        @if (track.Number is 4 or 5)
-        {
-            <div class="inline-wrapper">
-                <div class="track-row single-line @trackCls">
-                    <div class="track-card">
-                        @await Html.PartialAsync("_TrackHeader", (track, lastField))
-                        <div class="wagons-container" style="--cols:@track.Wagons.Count">
-                            @foreach (var w in track.Wagons)
-                            {
-                                <partial name="_WagonCard" model="w" />
-                            }
+    <div class="bottom-section">
+        <div class="tracks-left">
+            @if (track4 != null)
+            {
+                var (lf4, _) = TrackUiHelper.GetLastFilledStep(track4);
+                <div class="inline-wrapper">
+                    <div class="track-row single-line t4">
+                        <div class="track-card">
+                            @await Html.PartialAsync("_TrackHeader", (track4, lf4))
+                            <div class="wagons-container" style="--cols:@track4.Wagons.Count">
+                                @{ int i4 = 0; }
+                                @foreach (var w in track4.Wagons) { <div class="wagon-stagger" style="--i:@i4"><partial name="_WagonCard" model="w" /></div> i4++; }
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        }
-        else
-        {
-            <div class="track-row @trackCls">
-                <div class="track-card">
-                    @await Html.PartialAsync("_TrackHeader", (track, lastField))
-                    <div class="wagons-container" style="--cols:@track.Wagons.Count">
-                        @foreach (var w in track.Wagons)
-                        {
-                            <partial name="_WagonCard" model="w" />
-                        }
+            }
+            @if (track5 != null)
+            {
+                var (lf5, _) = TrackUiHelper.GetLastFilledStep(track5);
+                <div class="inline-wrapper">
+                    <div class="track-row single-line t5">
+                        <div class="track-card">
+                            @await Html.PartialAsync("_TrackHeader", (track5, lf5))
+                            <div class="wagons-container" style="--cols:@track5.Wagons.Count">
+                                @{ int i5 = 0; }
+                                @foreach (var w in track5.Wagons) { <div class="wagon-stagger" style="--i:@i5"><partial name="_WagonCard" model="w" /></div> i5++; }
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
-        }
-    }
+            }
+        </div>
+
+        <div class="ops-stack">
+            <div class="ops-card" id="opsTable-8"><div class="ops-card-header"><span class="ops-track-badge">8</span> Тупик 8</div><div class="ops-card-body"><div class="ops-table-empty">Загрузка...</div></div></div>
+            <div class="ops-card" id="opsTable-9"><div class="ops-card-header"><span class="ops-track-badge">9</span> Тупик 9</div><div class="ops-card-body"><div class="ops-table-empty">Загрузка...</div></div></div>
+            <div class="ops-card" id="opsTable-4"><div class="ops-card-header"><span class="ops-track-badge t45">4</span> Тупик 4</div><div class="ops-card-body"><div class="ops-table-empty">Загрузка...</div></div></div>
+            <div class="ops-card" id="opsTable-5"><div class="ops-card-header"><span class="ops-track-badge t45">5</span> Тупик 5</div><div class="ops-card-body"><div class="ops-table-empty">Загрузка...</div></div></div>
+        </div>
+    </div>
 </div>

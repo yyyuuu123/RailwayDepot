@@ -10,8 +10,8 @@ public class DepotApiService
 {
     private readonly HttpClient _httpClient;
     private readonly ILogger<DepotApiService> _logger;
-    private readonly IWebHostEnvironment _env; // <--- добавим для доступа к wwwroot
-    private readonly string _baseUrl = "http://trnh-db-04/TransOilPG/hs/Depot/api/RailwayDepot/";
+    private readonly IWebHostEnvironment _env; // <--- добавил для доступа к wwwroot
+    private readonly string _baseUrl = "https://trnh-db-04/TransOilPG/hs/Depot/api/RailwayDepot/";
     private readonly string _username = "Админинстратор";
     private readonly string _password = "159654";
 

@@ -1,0 +1,45 @@
+{
+  "track": "4",
+  "rows": [
+    {
+      "supplyTime": "2026-04-02T03:40:00",
+      "noticeTime": "2026-04-02T04:30:00",
+      "endFillTime": "2026-04-02T09:15:00",
+      "endOpTime": "2026-04-02T09:30:00",
+      "labData": "2026-04-02T10:00:00",
+      "removeTime": "2026-04-02T11:20:00",
+      "durationMin": 300,
+      "isReSupply": false
+    },
+    {
+      "supplyTime": "2026-04-02T05:10:00",
+      "noticeTime": "2026-04-02T05:45:00",
+      "endFillTime": "2026-04-02T10:30:00",
+      "endOpTime": "2026-04-02T10:50:00",
+      "labData": "2026-04-02T11:15:00",
+      "removeTime": "2026-04-02T00:00:00",
+      "durationMin": 320,
+      "isReSupply": true
+    },
+    {
+      "supplyTime": "2026-04-02T06:00:00",
+      "noticeTime": "2026-04-02T06:30:00",
+      "endFillTime": "2026-04-02T11:45:00",
+      "endOpTime": "2026-04-02T12:00:00",
+      "labData": "2026-04-02T00:00:00",
+      "removeTime": "2026-04-02T00:00:00",
+      "durationMin": 345,
+      "isReSupply": false
+    },
+    {
+      "supplyTime": "2026-04-02T07:20:00",
+      "noticeTime": "2026-04-02T08:00:00",
+      "endFillTime": "2026-04-02T00:00:00",
+      "endOpTime": "2026-04-02T00:00:00",
+      "labData": "2026-04-02T00:00:00",
+      "removeTime": "2026-04-02T00:00:00",
+      "durationMin": 0,
+      "isReSupply": false
+    }
+  ]
+}

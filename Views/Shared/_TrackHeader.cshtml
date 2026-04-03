@@ -1,11 +1,9 @@
-﻿@using RailwayDepot.Helpers
+@using RailwayDepot.Helpers
 @model (RailwayDepot.ViewModels.TrackViewModel track, string lastField)
 
 @{
     var t = Model.track;
-    bool compact = t.Number is 4 or 5;          // компактный вид только для 4 и 5
-    // Assuming TrackUiHelper.HasValue checks if the string is not null, empty, or "⏳ Ожидаем данные"
-    bool Has(string s) => !string.IsNullOrEmpty(s) && s != "⏳ Ожидаем данные";
+    bool Has(string s) => !string.IsNullOrEmpty(s) && s != "⏳ Ожидаем данные" && s != "Нет данных" && s != "Неверный формат";
 
     var dl = DateTimeHelper.ParseAndFormatDateTime(t.DeliveryTime);
     var nl = DateTimeHelper.ParseAndFormatDateTime(t.InspectionEnd);
@@ -14,14 +12,24 @@
     var ml = DateTimeHelper.ParseAndFormatDateTime(t.SealingEnd);
     var wr = DateTimeHelper.ParseAndFormatDateTime(t.WagonRemoval);
 
-    // Determine the actual last filled field based on available data
-    string actualLastField = null;
-    if (Has(wr)) actualLastField = "WagonRemoval";
-    else if (Has(ml)) actualLastField = "SealingEnd";
-    else if (Has(sl)) actualLastField = "LoadingEnd";
-    else if (Has(inl)) actualLastField = "LoadingNotice";
-    else if (Has(nl)) actualLastField = "InspectionEnd";
-    else if (Has(dl)) actualLastField = "DeliveryTime";
+    var steps = new (string field, string label, string val)[] {
+        ("DeliveryTime",    "Постановка",   dl),
+        ("InspectionEnd",   "Налив",        inl),
+        ("LoadingEnd",      "Замеры",       sl),
+        ("LoadingNotice",   "Уведомление",  inl),
+        ("SealingEnd",      "Памятка",      ml),
+        ("WagonRemoval",    "Снятие",       wr)
+    };
+
+    int filledCount = 0;
+    string lastFilledField = null;
+    foreach (var s in steps)
+    {
+        if (Has(s.val)) { filledCount++; lastFilledField = s.field; }
+    }
+    int totalSteps = steps.Length;
+    int progressPct = totalSteps > 0 ? (int)Math.Round(filledCount * 100.0 / totalSteps) : 0;
+    bool allComplete = filledCount == totalSteps;
 
     string DetermineFuelClass(string product)
     {
@@ -39,15 +47,15 @@
     <div class="track-top">
         <div class="track-title-left">
             <h3>Тупик @t.Number</h3>
-            <div class="badge">@t.Wagons.Count вагонов</div>
+            <span class="badge badge-count" data-count="@t.Wagons.Count">@t.Wagons.Count вагонов</span>
 
             <div class="product-chips">
                 @{
                     var productStat = t.Wagons
-                    .GroupBy(w => w.Product)
-                    .Select(g => new { Product = g.Key, Count = g.Count() })
-                    .OrderByDescending(x => x.Count)
-                    .ToList();
+                        .GroupBy(w => w.Product)
+                        .Select(g => new { Product = g.Key, Count = g.Count() })
+                        .OrderByDescending(x => x.Count)
+                        .ToList();
                 }
                 @foreach (var item in productStat)
                 {
@@ -58,63 +66,31 @@
             </div>
         </div>
 
+        <div class="pipeline-wrap">
+            <div class="status-pipeline">
+                @foreach (var (field, label, val) in steps)
+                {
+                    bool filled = Has(val);
+                    bool isCurrent = lastFilledField == field;
+                    string cls = allComplete && field == steps.Last().field ? "complete"
+                               : isCurrent ? "current"
+                               : filled ? "done"
+                               : "pending";
 
-
-
-        @if (compact)
-        {
-            <!-- ========== КОМПАКТНЫЙ ВИД (4 и 5) ========== -->
-            <ol class="status-bar-inline">
-                <li class="status-item @(Has(dl)  ? "ok" : "waiting") @(actualLastField=="DeliveryTime"  ? "last-filled" : "")"
-                    data-label="Постановка">
-                    <span>@(Has(dl) ? dl : "⏳")</span>
-                </li>
-                <li class="status-item @(Has(inl) ? "ok" : "waiting") @(actualLastField=="InspectionEnd" ? "last-filled" : "")"
-                    data-label="Налив">
-                    <span>@(Has(inl) ? inl : "⏳")</span>
-                </li>
-                <li class="status-item @(Has(sl) ? "ok" : "waiting") @(actualLastField == "LoadingEnd" ? "last-filled" : "")"
-                    data-label="Замеры">
-                    <span>@(Has(sl) ? sl : "⏳")</span>
-                </li>
-                <li class="status-item @(Has(nl) ? "ok" : "waiting") @(actualLastField == "LoadingNotice" ? "last-filled" : "")"
-                    data-label="Уведомление">
-                    <span>@(Has(nl) ? nl : "⏳")</span>
-                </li>
-                <li class="status-item @(Has(nl) ? "ok" : "waiting") @(actualLastField == "SealingEnd" ? "last-filled" : "")"
-                    data-label="Памятка">
-                    <span>@(Has(nl) ? nl : "⏳")</span>
-                </li>
-                <li class="status-item @(Has(wr)  ? "ok" : "waiting") @(actualLastField=="WagonRemoval" ? "last-filled" : "")"
-                    data-label="Снятие">
-                    <span>@(Has(wr) ? wr : "⏳")</span>
-                </li>
-            </ol>
-        }
-        else
-        {
-            <!-- ========== ОБЫЧНЫЙ ВИД (остальные) ========== -->
-            <ol class="status-bar-inline">
-                <li class="status-item @(Has(dl)  ? "ok" : "waiting") @(actualLastField=="DeliveryTime"  ? "last-filled" : "")">
-                    📍 Постановка: @(Has(dl) ? dl : "⏳ Ожидаем данные")
-                </li>
-                <li class="status-item @(Has(inl) ? "ok" : "waiting") @(actualLastField=="InspectionEnd" ? "last-filled" : "")">
-                    ⛽ Налив: @(Has(inl) ? inl : "⏳ Ожидаем данные")
-                </li>
-                <li class="status-item @(Has(sl) ? "ok" : "waiting") @(actualLastField == "LoadingEnd" ? "last-filled" : "")">
-                    ⏱ Замеры: @(Has(sl) ? sl : "⏳ Ожидаем данные")
-                </li>
-                <li class="status-item @(Has(nl)  ? "ok" : "waiting") @(actualLastField=="LoadingNotice"? "last-filled" : "")">
-                    🔔 Уведомление: @(Has(nl) ? nl : "⏳ Ожидаем данные")
-                </li>
-                <li class="status-item @(Has(sl)  ? "ok" : "waiting") @(actualLastField=="SealingEnd"   ? "last-filled" : "")">
-                    📑 Памятка: @(Has(sl) ? sl : "⏳ Ожидаем данные")
-                </li>
-                <li class="status-item @(Has(wr)  ? "ok" : "waiting") @(actualLastField=="WagonRemoval" ? "last-filled" : "")">
-                    🚛 Снятие: @(Has(wr) ? wr : "⏳ Ожидаем данные")
-                </li>
-            </ol>
-        }
+                    <div class="pipeline-step @cls">
+                        <span class="pipeline-label">@label</span>
+                        <span class="pipeline-value">@(filled ? val : "—")</span>
+                        @if (isCurrent && !allComplete)
+                        {
+                            <span class="pipeline-pulse"></span>
+                        }
+                    </div>
+                }
+            </div>
+            <div class="pipeline-progress">
+                <div class="pipeline-progress-fill @(allComplete ? "all-done" : "")"
+                     style="width:@(progressPct)%"></div>
+            </div>
+        </div>
     </div>
 </div>
-

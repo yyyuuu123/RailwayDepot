@@ -1,0 +1,35 @@
+{
+  "track": "9",
+  "rows": [
+    {
+      "supplyTime": "2026-04-02T02:30:00",
+      "noticeTime": "2026-04-02T03:10:00",
+      "endFillTime": "2026-04-02T08:00:00",
+      "endOpTime": "2026-04-02T08:30:00",
+      "labData": "2026-04-02T09:00:00",
+      "removeTime": "2026-04-02T10:15:00",
+      "durationMin": 310,
+      "isReSupply": false
+    },
+    {
+      "supplyTime": "2026-04-02T04:00:00",
+      "noticeTime": "2026-04-02T04:45:00",
+      "endFillTime": "2026-04-02T09:30:00",
+      "endOpTime": "2026-04-02T09:50:00",
+      "labData": "",
+      "removeTime": "",
+      "durationMin": 290,
+      "isReSupply": true
+    },
+    {
+      "supplyTime": "2026-04-02T06:20:00",
+      "noticeTime": "2026-04-02T07:00:00",
+      "endFillTime": "2026-04-02T11:30:00",
+      "endOpTime": "",
+      "labData": "",
+      "removeTime": "",
+      "durationMin": 0,
+      "isReSupply": false
+    }
+  ]
+}

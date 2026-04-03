@@ -1,7 +1,23 @@
-﻿@model RailwayDepot.ViewModels.WagonViewModel
+@model RailwayDepot.ViewModels.WagonViewModel
+
+@{
+    string FuelCls(string product)
+    {
+        if (string.IsNullOrWhiteSpace(product)) return "fuel-oil";
+        var p = product.ToLower();
+        if (p.Contains("бензин")) return "fuel-gasoline";
+        if (p.Contains("диз")) return "fuel-diesel";
+        if (p.Contains("маз")) return "fuel-mazut";
+        if (p.Contains("кер")) return "fuel-kerosene";
+        return "fuel-oil";
+    }
+
+    bool hasFault = !string.IsNullOrEmpty(Model.RHNumber);
+    string fuelClass = FuelCls(Model.Product);
+}
 
 <div class="wagon-wrapper">
-    <div class="wagon @(string.IsNullOrEmpty(Model.RHNumber) ? "healthy" : "damaged")"
+    <div class="wagon @(hasFault ? "damaged" : "healthy") @fuelClass"
          data-number="@Model.Number"
          data-product="@Model.Product"
          data-productfull="@Model.ProductFullName"
@@ -9,16 +25,26 @@
          data-model="@Model.Model"
          data-loadcapacity="@Model.LoadCapacity"
          data-rh="@Model.RHNumber">
+
+        <!-- Цветная полоска продукта сверху -->
+        <div class="wagon-fuel-strip"></div>
+
         <div class="wagon-fuel">@Model.Product</div>
         <picture class="wagon-img">
             <img src="~/images/tank_nnk_1.png" asp-append-version="true"
-                 role="presentation" alt="Цистерна" width="80" height="50">
+                 role="presentation" alt="Цистерна" width="80" height="50"
+                 loading="lazy" decoding="async" />
         </picture>
         <div class="wagon-number">@Model.Number</div>
         <div class="wagon-category">@Model.Category</div>
-        @if (!string.IsNullOrEmpty(Model.RHNumber))
+
+        @if (hasFault)
         {
-            <div class="wagon-fault">Неисправность: @Model.RHNumber</div>
+            <div class="wagon-fault-badge" title="Неисправность: @Model.RHNumber">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="#fff" stroke="none">
+                    <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+                </svg>
+            </div>
         }
     </div>
 </div>
